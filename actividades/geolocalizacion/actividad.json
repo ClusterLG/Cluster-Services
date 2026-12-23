@@ -1,0 +1,38 @@
+{
+  "id": "geolocalizacion",
+  "screenId": "turistico",
+  "nombre": "Geolocalización",
+  "codigo": "CLU-GEO-04",
+  "categoria": "Posicionamiento Local",
+  "estado": "En línea",
+  "color": "#ff9f1c",
+  "descripcion": "Conectamos comercios de La Guaira con clientes reales en Google Maps y buscadores. Consúltanos por WhatsApp para cotizar tu paquete ideal.",
+  "objetivo3D": "pantalla-mostaza",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Presencia en el Mapa",
+      "detalle": "Creación o reclamo de Google Business, pin exacto, horarios, WhatsApp directo, enlaces y 5 a 10 fotos del local.",
+      "icono": "map",
+      "tag": "Nivel 1"
+    },
+    {
+      "titulo": "Catálogo & Alcance Orgánico ★",
+      "detalle": "Todo lo del Nivel 1 + catálogo en Google Products, 2 publicaciones iniciales y Código QR para reseñas.",
+      "icono": "star",
+      "tag": "Estrella"
+    },
+    {
+      "titulo": "Impacto Visual",
+      "detalle": "Todo lo del Nivel 2 + sesión presencial en La Guaira, fotos y video corto en 4K / 5.3K y ecosistema Google optimizado.",
+      "icono": "camera",
+      "tag": "Nivel 3"
+    }
+  ]
+}

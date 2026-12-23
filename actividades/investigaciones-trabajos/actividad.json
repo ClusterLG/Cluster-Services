@@ -6,13 +6,7 @@
   "categoria": "Producción Académica & Pro",
   "estado": "En línea",
   "color": "#c77dff",
-  "descripcion": "En Clúster entendemos que horas haciendo un trabajo no es igual a horas de aprendizaje, creamos material para que tus investigaciones y presentaciones sean completamente profesionales. Usa tus horas para ensayar que de la investigación, el trabajo y la presentación me encargo yo.",
-  "metrica": {
-    "etiqueta": "Calidad de entrega",
-    "valor": "Profesional",
-    "porcentaje": 96,
-    "tendencia": "Ahorra tiempo"
-  },
+  "descripcion": "Material profesional para que te enfoques en exponer con seguridad.",
   "objetivo3D": "pantalla-morada",
   "acciones": [
     {
@@ -23,15 +17,16 @@
   ],
   "items": [
     {
-      "titulo": "Investigación documentada",
-      "detalle": "Búsqueda, estructuración y redacción clara para cualquier tema",
-      "tag": "Estudio"
+      "titulo": "Presentaciones personalizadas para ponencias",
+      "detalle": "Diseño visual claro, moderno y estructurado para captar la atención de tu audiencia y defender tu tema con impacto.",
+      "icono": "slides",
+      "tag": "Ponencias"
     },
     {
-      "titulo": "Presentaciones de impacto",
-      "detalle": "Diseño limpio y profesional listo para exponer con seguridad",
-      "tag": "Diseño"
+      "titulo": "Trabajos de investigación",
+      "detalle": "Búsqueda de fuentes confiables, redacción ordenada y presentación profesional adaptada a las normas de tu proyecto.",
+      "icono": "book",
+      "tag": "Investigación"
     }
   ]
 }
-

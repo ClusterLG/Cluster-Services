@@ -676,6 +676,10 @@ body {
   color: var(--text-secondary);
 }
 
+.metric-card[hidden] {
+  display: none;
+}
+
 .metric-card {
   padding: 14px;
   border-radius: 13px;
@@ -775,6 +779,45 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.task-item.has-icon {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-left: 1px solid color-mix(in srgb, var(--task-color, var(--station-accent)) 32%, rgba(255, 255, 255, 0.08));
+  background: color-mix(in srgb, var(--task-color, var(--station-accent)) 7%, rgba(255, 255, 255, 0.03));
+}
+
+.task-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--task-color, var(--station-accent));
+  background: color-mix(in srgb, var(--task-color, var(--station-accent)) 16%, rgba(8, 15, 30, 0.8));
+  border: 1px solid color-mix(in srgb, var(--task-color, var(--station-accent)) 38%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--task-color, var(--station-accent)) 18%, transparent);
+}
+
+.task-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.task-thumb {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .task-title {
@@ -1111,7 +1154,7 @@ body {
     position: absolute;
     left: 10px;
     right: calc(44vw + 18px);
-    bottom: 168px;
+    bottom: 128px;
     z-index: 26;
     display: flex;
     flex-direction: column;
@@ -1211,15 +1254,15 @@ body {
   .mobile-activities-row {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 7px;
-    justify-items: start;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 5px;
+    justify-items: center;
     pointer-events: auto;
   }
 
   .mobile-act-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     border-radius: 50%;
     flex-shrink: 0;
@@ -1279,7 +1322,7 @@ body {
 
   .detail-panel {
     top: 76px;
-    bottom: 168px;
+    bottom: 128px;
     left: auto;
     right: 10px;
     width: 44vw;

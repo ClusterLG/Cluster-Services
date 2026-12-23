@@ -110,9 +110,9 @@
     },
     {
       "id": "turistico",
-      "nombre": "Turístico",
-      "codigo": "CLU-TUR-04",
-      "categoria": "Territorio & Cultura",
+      "nombre": "Geolocalización",
+      "codigo": "CLU-GEO-04",
+      "categoria": "Posicionamiento Local",
       "estado": "En línea",
       "color": "#ff9f1c",
       "descripcion": "Videos conociendo sitios emblemáticos de nuestra tierra.",

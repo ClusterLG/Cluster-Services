@@ -6,13 +6,7 @@
   "categoria": "Rescate & Seguridad",
   "estado": "En línea",
   "color": "#00f5c4",
-  "descripcion": "Si tuviste un accidente con tu equipo o un virus eliminó archivos importantes, no muevas nada, contáctame antes que empeores (más caro) el asunto.",
-  "metrica": {
-    "etiqueta": "Recomendación clave",
-    "valor": "No tocar",
-    "porcentaje": 95,
-    "tendencia": "Atención rápida"
-  },
+  "descripcion": "¿La computadora no enciende y quieres recuperar tus archivos? No tomes la existencia de tus documentos a la ligera, contáctanos si quieres recuperar tu información con la mínima cantidad de daños.",
   "objetivo3D": "pantalla-verde",
   "acciones": [
     {
@@ -23,15 +17,16 @@
   ],
   "items": [
     {
-      "titulo": "Rescate de archivos",
-      "detalle": "Diagnóstico seguro en discos duros, memorias y computadoras afectadas",
+      "titulo": "Rescate de archivos críticos",
+      "detalle": "Extracción segura de fotos, documentos y proyectos en equipos dañados, discos duros y memorias USB.",
+      "icono": "database",
       "tag": "Data"
     },
     {
-      "titulo": "Prevención de daños",
-      "detalle": "Apagar o desconectar el equipo a tiempo evita sobrescribir tu información",
-      "tag": "Tip"
+      "titulo": "Manejo sin riesgos",
+      "detalle": "Diagnóstico previo para evitar sobrescrituras y recuperar tu información con la mínima cantidad de daños.",
+      "icono": "shield",
+      "tag": "Seguro"
     }
   ]
 }
-

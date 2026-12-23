@@ -5,13 +5,7 @@
   "categoria": "Hardware & Asesoría",
   "estado": "En línea",
   "color": "#00f0ff",
-  "descripcion": "En Clúster recomendamos a nuestros clientes que si no conocen de tecnología nos contacten y nosotros compramos por ellos. De nada sirve que compres algo que no soluciona tu problema o que sea de una marca que no disponga de la opción que tú necesitas, no dudes en escribirnos.",
-  "metrica": {
-    "etiqueta": "Compra inteligente",
-    "valor": "Asesoría total",
-    "porcentaje": 98,
-    "tendencia": "Sin errores"
-  },
+  "descripcion": "Deja de comprar cosas de las que no sabes, dinos qué necesitas y nosotros te diremos qué debes comprar y dónde.",
   "objetivo3D": "mesa-hardware",
   "acciones": [
     {
@@ -22,15 +16,16 @@
   ],
   "items": [
     {
-      "titulo": "Componentes verificados",
-      "detalle": "Discos duros, fuentes de poder, tarjetas madres, memorias y gabinetes",
-      "tag": "Hardware"
+      "titulo": "Selección y compatibilidad",
+      "detalle": "Elegimos el equipo o repuesto exacto que resuelve tu problema sin gastar de más ni equivocarte de modelo.",
+      "icono": "cpu",
+      "tag": "Asesoría"
     },
     {
-      "titulo": "Compatibilidad garantizada",
-      "detalle": "Elegimos exactamente la marca y modelo que resuelve tu necesidad",
-      "tag": "Asesoría"
+      "titulo": "Dónde comprar con seguridad",
+      "detalle": "Te indicamos marcas confiables y opciones verificadas para que hagas una compra inteligente y segura.",
+      "icono": "shield",
+      "tag": "Garantía"
     }
   ]
 }
-

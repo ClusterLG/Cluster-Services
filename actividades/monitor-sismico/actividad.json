@@ -5,13 +5,7 @@
   "categoria": "Proyecto de EhYenma",
   "estado": "En monitoreo",
   "color": "#ff4d6d",
-  "descripcion": "Visualización animada inspirada en el proyecto Monitor Sísmico creado por nuestro amigo EhYenma, dedicado al seguimiento de actividad sísmica con mapas interactivos, epicentros y lectura en tiempo real.",
-  "metrica": {
-    "etiqueta": "Seguimiento",
-    "valor": "Tiempo real",
-    "porcentaje": 94,
-    "tendencia": "by EhYenma"
-  },
+  "descripcion": "Todos en La Guaira tomamos nuestras previsiones desde el doblete; esta fue la de mi amigo James (EhYenma), otro crack de la tecnología.",
   "objetivo3D": "pantalla-sismica",
   "acciones": [
     {
@@ -23,15 +17,22 @@
   ],
   "items": [
     {
-      "titulo": "Mapa de epicentros y ondas",
-      "detalle": "Seguimiento visual de pulsos sísmicos y fallas sobre el territorio y el Mar Caribe",
+      "titulo": "Mapa de epicentros en vivo",
+      "detalle": "Ubica automáticamente los movimientos sísmicos y su zona de impacto sobre el mapa del Caribe y Venezuela.",
+      "icono": "map",
       "tag": "Mapa"
     },
     {
-      "titulo": "Sismograma en vivo",
-      "detalle": "Gráfica de señal sísmica animada en tiempo real dentro de la habitación 3D",
+      "titulo": "Magnitud y profundidad",
+      "detalle": "Resume cada evento reciente con indicadores claros para evaluar rápidamente su intensidad y alcance.",
+      "icono": "bolt",
+      "tag": "Datos"
+    },
+    {
+      "titulo": "Lectura de ondas en tiempo real",
+      "detalle": "Visualiza el comportamiento sísmico continuo mediante un sismograma dinámico fácil de interpretar.",
+      "icono": "slides",
       "tag": "Señal"
     }
   ]
 }
-

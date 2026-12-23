@@ -1,5 +1,6 @@
-# Privacidad: excluir currículos PDF con datos personales sensibles (correo, teléfono, cédula, dirección)
+# Privacidad: excluir currículos PDF y documento interno con precios
 curriculo/
+actividades/geolocalizacion/servicios-geolocalizacion.md
 
 # Archivos del sistema
 .DS_Store

@@ -4982,7 +4982,7 @@ function populateMobileActivitiesBar() {
       svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
     },
     {
-      type: 'aspect', id: 'turistico', label: 'Historia y Geología Local', color: '#ff9f1c',
+      type: 'aspect', id: 'turistico', label: 'Geolocalización', color: '#ff9f1c',
       svg: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>'
     },
     {
@@ -4998,32 +4998,8 @@ function populateMobileActivitiesBar() {
       svg: '<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>'
     },
     {
-      type: 'activity', id: 'petroglifos', label: 'Petroglifos de La Guaira', color: '#c77dff',
-      svg: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'
-    },
-    {
       type: 'activity', id: 'monitor-sismico', label: 'Monitor Sísmico', color: '#ff4d6d',
       svg: '<polyline points="2 12 6 12 9 4 13 20 16 10 18 12 22 12"/>'
-    },
-    {
-      type: 'activity', id: 'sanji', label: 'Sanji', color: '#ff9f1c',
-      svg: '<circle cx="7.5" cy="9.5" r="1.6"/><circle cx="11" cy="6.5" r="1.6"/><circle cx="15" cy="6.8" r="1.6"/><circle cx="17.5" cy="10" r="1.6"/><path d="M12 13c-2.8 0-5 2-5 4.2 0 1.4 1.3 2.3 2.8 2.3 1 0 1.6-.4 2.2-.4s1.2.4 2.2.4c1.5 0 2.8-.9 2.8-2.3 0-2.2-2.2-4.2-5-4.2z"/>'
-    },
-    {
-      type: 'activity', id: 'bingo', label: 'Bingo', color: '#f4a62a',
-      svg: '<path d="M5 9l1-5 4 3h4l4-3 1 5c1 2.5 1 7.5-1.5 10S14 21 12 21s-4 0-5.5-2S4 11.5 5 9z"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/>'
-    },
-    {
-      type: 'activity', id: 'alexander-y-dimas', label: 'Alexander y Dimas', color: '#38bdf8',
-      svg: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>'
-    },
-    {
-      type: 'activity', id: 'leonardo-morales', label: 'Leonardo Morales', color: '#00f0ff',
-      svg: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/>'
-    },
-    {
-      type: 'activity', id: 'bunker-digital', label: 'Búnker Digital 4.0', color: '#00f5c4',
-      svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5L5 21"/>'
     }
   ];
 
@@ -5152,30 +5128,69 @@ function renderDetailPanel(asp) {
     }
   }
 
-  document.getElementById('panel-metric-label').textContent = asp.metrica.etiqueta;
-  document.getElementById('panel-metric-trend').textContent = asp.metrica.tendencia;
-  document.getElementById('panel-metric-value').textContent = asp.metrica.valor;
-
-  const bar = document.getElementById('panel-metric-bar');
-  bar.style.width = '0%';
-  requestAnimationFrame(() => {
-    bar.style.width = `${Math.max(10, Math.min(100, asp.metrica.porcentaje))}%`;
-  });
+  const metricCardEl = document.querySelector('.metric-card');
+  if (metricCardEl) {
+    if (asp.metrica) {
+      metricCardEl.hidden = false;
+      document.getElementById('panel-metric-label').textContent = asp.metrica.etiqueta;
+      document.getElementById('panel-metric-trend').textContent = asp.metrica.tendencia;
+      document.getElementById('panel-metric-value').textContent = asp.metrica.valor;
+      const bar = document.getElementById('panel-metric-bar');
+      bar.style.width = '0%';
+      requestAnimationFrame(() => {
+        bar.style.width = `${Math.max(10, Math.min(100, asp.metrica.porcentaje))}%`;
+      });
+    } else {
+      metricCardEl.hidden = true;
+    }
+  }
 
   const listEl = document.getElementById('panel-items-list');
   listEl.innerHTML = '';
   document.getElementById('panel-items-count').textContent = asp.items.length;
 
+  const itemIcons = {
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    network: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    cpu: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+    slides: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 10l3 2 4-4 3 3"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    film: '<rect x="2" y="2" width="20" height="20" rx="2.2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/>',
+    play: '<circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>'
+  };
+
   asp.items.forEach((item) => {
     const li = document.createElement('li');
-    li.className = 'task-item';
+    li.className = item.icono ? 'task-item has-icon' : 'task-item';
     li.style.setProperty('--task-color', asp.color);
+
+    const iconHtml = item.icono && itemIcons[item.icono]
+      ? `<span class="task-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${itemIcons[item.icono]}</svg></span>`
+      : '';
+    const thumbHtml = item.imagen
+      ? `<img class="task-thumb" src="${item.imagen}" alt="${item.titulo}" loading="lazy" />`
+      : '';
+    const detailHtml = item.detalle
+      ? `<div class="task-detail">${item.detalle}</div>`
+      : '';
+    const tagHtml = item.tag
+      ? `<div class="task-meta"><span></span><span class="task-priority">${item.tag}</span></div>`
+      : '';
+
     li.innerHTML = `
-      <div class="task-title">${item.titulo}</div>
-      <div class="task-detail">${item.detalle}</div>
-      <div class="task-meta">
-        <span>CLÚSTER</span>
-        <span class="task-priority">${item.tag}</span>
+      ${iconHtml}
+      <div class="task-body">
+        ${thumbHtml}
+        <div class="task-title">${item.titulo}</div>
+        ${detailHtml}
+        ${tagHtml}
       </div>
     `;
     listEl.appendChild(li);
@@ -5905,7 +5920,7 @@ async function init() {
       loadCharacterSpec('./actividades/soporte-tecnico/actividad.json'),
       loadCharacterSpec('./actividades/recuperacion-data/actividad.json'),
       loadCharacterSpec('./actividades/investigaciones-trabajos/actividad.json'),
-      loadCharacterSpec('./actividades/historia-geologia/actividad.json'),
+      loadCharacterSpec('./actividades/geolocalizacion/actividad.json'),
       loadCharacterSpec('./actividades/alexander-y-dimas/actividad.json'),
       loadCharacterSpec('./actividades/leonardo-morales/actividad.json'),
       loadCharacterSpec('./actividades/monitor-sismico/actividad.json'),
@@ -5924,7 +5939,7 @@ async function init() {
     };
     clusterData.aspectos = clusterData.aspectos.map((asp) => {
       const ov = screenActivityOverrides[asp.id];
-      return ov ? { ...asp, ...ov, id: asp.id } : asp;
+      return ov ? { ...asp, ...ov, id: asp.id, metrica: ov.metrica ?? null } : asp;
     });
 
     populateGlobalHUD();
