@@ -1,0 +1,144 @@
+{
+  "oficina": {
+    "nombre": "CLÚSTER",
+    "subtitulo": "Tecnología · Geolocalización · Conexión Inteligente",
+    "modalidad": "Estudio unipersonal",
+    "operador": "1 Creador",
+    "estadoGlobal": "En línea"
+  },
+  "aspectos": [
+    {
+      "id": "tecnologico",
+      "nombre": "Tecnológico",
+      "codigo": "CLU-TEC-01",
+      "categoria": "Desarrollo & Software",
+      "estado": "En línea",
+      "color": "#00f0ff",
+      "descripcion": "Servicio de creación de páginas web, bases de datos y herramientas personalizadas de gestión.",
+      "metrica": {
+        "etiqueta": "Enfoque principal",
+        "valor": "Web + Datos",
+        "porcentaje": 100,
+        "tendencia": "Soluciones a medida"
+      },
+      "items": [
+        {
+          "titulo": "Diseño y desarrollo de páginas web modernas",
+          "detalle": "Interfaces rápidas, responsivas y adaptadas a cada proyecto",
+          "tag": "Web"
+        },
+        {
+          "titulo": "Arquitectura y gestión de bases de datos",
+          "detalle": "Modelado, consultas optimizadas e integración segura",
+          "tag": "Datos"
+        },
+        {
+          "titulo": "Herramientas personalizadas de gestión",
+          "detalle": "Paneles internos, automatizaciones y flujos de trabajo",
+          "tag": "Sistema"
+        }
+      ]
+    },
+    {
+      "id": "soporte",
+      "nombre": "Soporte",
+      "codigo": "CLU-SUP-02",
+      "categoria": "Infraestructura & Hardware",
+      "estado": "En línea",
+      "color": "#00f5c4",
+      "descripcion": "Cámaras web, servidores, computadoras y recuperación de información.",
+      "metrica": {
+        "etiqueta": "Cobertura técnica",
+        "valor": "4 áreas",
+        "porcentaje": 95,
+        "tendencia": "Soporte integral"
+      },
+      "items": [
+        {
+          "titulo": "Cámaras web y sistemas de monitoreo",
+          "detalle": "Configuración, calibración y transmisión estable",
+          "tag": "Cámaras"
+        },
+        {
+          "titulo": "Servidores y continuidad operativa",
+          "detalle": "Mantenimiento, despliegue y diagnóstico de red",
+          "tag": "Servidores"
+        },
+        {
+          "titulo": "Mantenimiento de computadoras",
+          "detalle": "Optimización, limpieza, armado y resolución de fallas",
+          "tag": "Equipos"
+        },
+        {
+          "titulo": "Recuperación de información",
+          "detalle": "Rescate y respaldo seguro de archivos críticos",
+          "tag": "Respaldo"
+        }
+      ]
+    },
+    {
+      "id": "educativo",
+      "nombre": "Educativo",
+      "codigo": "CLU-EDU-03",
+      "categoria": "Divulgación & Video",
+      "estado": "En línea",
+      "color": "#c77dff",
+      "descripcion": "Videos sobre investigaciones históricas y geográficas.",
+      "metrica": {
+        "etiqueta": "Línea editorial",
+        "valor": "Historia + Geo",
+        "porcentaje": 90,
+        "tendencia": "Contenido audiovisual"
+      },
+      "items": [
+        {
+          "titulo": "Investigaciones históricas en video",
+          "detalle": "Relatos documentados con contexto claro y visual",
+          "tag": "Historia"
+        },
+        {
+          "titulo": "Análisis y divulgación geográfica",
+          "detalle": "Mapas, territorio, rutas y evolución espacial",
+          "tag": "Geografía"
+        },
+        {
+          "titulo": "Producción narrativa y edición visual",
+          "detalle": "Guion, gráficas y montaje pensados para aprender",
+          "tag": "Video"
+        }
+      ]
+    },
+    {
+      "id": "turistico",
+      "nombre": "Turístico",
+      "codigo": "CLU-TUR-04",
+      "categoria": "Territorio & Cultura",
+      "estado": "En línea",
+      "color": "#ff9f1c",
+      "descripcion": "Videos conociendo sitios emblemáticos de nuestra tierra.",
+      "metrica": {
+        "etiqueta": "Producción en campo",
+        "valor": "Sitios clave",
+        "porcentaje": 92,
+        "tendencia": "Recorridos locales"
+      },
+      "items": [
+        {
+          "titulo": "Recorridos por sitios emblemáticos",
+          "detalle": "Rutas culturales, paisajes e íconos representativos",
+          "tag": "Turismo"
+        },
+        {
+          "titulo": "Cápsulas audiovisuales de identidad local",
+          "detalle": "Historias y lugares que dan valor a nuestra tierra",
+          "tag": "Video"
+        },
+        {
+          "titulo": "Geolocalización de puntos de interés",
+          "detalle": "Conexión visual entre ubicación real y experiencia",
+          "tag": "Mapa"
+        }
+      ]
+    }
+  ]
+}

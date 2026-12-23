@@ -1,0 +1,36 @@
+{
+  "id": "bingo",
+  "nombre": "Bingo",
+  "codigo": "ACT-PET-02",
+  "categoria": "Gato del Estudio",
+  "estado": "En línea",
+  "color": "#f4a62a",
+  "descripcion": "¡Hola! Soy Bingo. Mi cara de odio es de nacimiento, estoy castrado y ya muy viejo... pero desde que me mudé acá estoy presentando un problema. No es tu problema, pero si me quieres ayudar...",
+  "metrica": {
+    "etiqueta": "Nivel de curiosidad",
+    "valor": "Máximo",
+    "porcentaje": 94,
+    "tendencia": "Cara de odio natural"
+  },
+  "foto": "./personajes/gato/WhatsApp Image 2026-12-23 at 7.55.03 AM.jpeg",
+  "objetivo3D": "gato",
+  "acciones": [
+    {
+      "etiqueta": "Ayudar",
+      "tipo": "pendiente",
+      "mensaje": "Próximamente definiremos la función de ayuda para Bingo."
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Aspecto real",
+      "detalle": "Naranja amarillo tipo Garfield con pecho, barriga y patitas blanco crema",
+      "tag": "Aspecto"
+    },
+    {
+      "titulo": "Punto de observación",
+      "detalle": "Supervisa todo el estudio desde su cojín izquierdo",
+      "tag": "Hábito"
+    }
+  ]
+}

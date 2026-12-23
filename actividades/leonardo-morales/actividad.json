@@ -1,0 +1,50 @@
+{
+  "id": "leonardo-morales",
+  "nombre": "Leonardo Morales",
+  "codigo": "ACT-DEV-01",
+  "categoria": "Fundador · CLÚSTER",
+  "estado": "Independiente",
+  "color": "#00f0ff",
+  "descripcion": "Perfil proactivo y multitarea, enfocado en soluciones tecnológicas, gestión y divulgación histórica desde La Guaira. Fundador independiente de CLÚSTER desde 2023.",
+  "metrica": {
+    "etiqueta": "Trayectoria",
+    "valor": "2014 – Actual",
+    "porcentaje": 100,
+    "tendencia": "La Guaira · ES / EN"
+  },
+  "objetivo3D": "creador",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "CLÚSTER (2023 – Actual)",
+      "detalle": "Servicios independientes: tecnología, soporte, datos, investigación y turismo.",
+      "tag": "Actual"
+    },
+    {
+      "titulo": "Ocean Logistics LS (2020 – 2023)",
+      "detalle": "Asistente administrativo, aduanas, tracking y soporte técnico en Maiquetía.",
+      "tag": "Logística"
+    },
+    {
+      "titulo": "Sector Hotelero (2014 – 2020)",
+      "detalle": "Recepción y gestión en Hotel 15 Letras, Litoral Palacios, Valle del Sol y Sertratur.",
+      "tag": "Turismo"
+    },
+    {
+      "titulo": "Primeros empleos (2014)",
+      "detalle": "Teleoperador (Rialfi, C.A., Caracas) y Seguridad aeroportuaria (GSA, C.A., Maiquetía).",
+      "tag": "Inicio"
+    },
+    {
+      "titulo": "Formación y herramientas",
+      "detalle": "Comercio Exterior (USB) · Turismo (UNEFA) · Computación Avanzada, Ofimática, Datos y Soporte.",
+      "tag": "Base"
+    }
+  ]
+}

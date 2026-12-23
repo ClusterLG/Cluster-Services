@@ -1,0 +1,28 @@
+{
+  "id": "gato",
+  "nombre": "Bingo",
+  "rol": "Supervisor silencioso del estudio",
+  "estilo": "Low-poly moderno basado en foto real",
+  "fotoReferencia": "./personajes/gato/WhatsApp Image 2026-12-23 at 7.55.03 AM.jpeg",
+  "colores": {
+    "pelajePrincipal": "#f4a62a",
+    "pelajeOscuro": "#d97706",
+    "pelajePecho": "#fff7e6",
+    "orejasInterior": "#f4b6ad",
+    "ojos": "#a4c67d",
+    "nariz": "#d9826c",
+    "collar": "#c77dff",
+    "cojin": "#1d1b38",
+    "cojinBorde": "#c77dff"
+  },
+  "ubicacion": {
+    "posicion": [-3.65, 0, 2.65],
+    "rotacionY": 0.68
+  },
+  "animacion": {
+    "colaVelocidad": 2.6,
+    "colaAmplitud": 0.34,
+    "respiracionVelocidad": 1.9,
+    "cabezaInclinacion": true
+  }
+}

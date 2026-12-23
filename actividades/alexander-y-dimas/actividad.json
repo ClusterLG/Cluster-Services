@@ -1,0 +1,29 @@
+{
+  "id": "alexander-y-dimas",
+  "nombre": "Alexander y Dimas",
+  "codigo": "ACT-FAM-01",
+  "categoria": "Mi Inspiración",
+  "estado": "Siempre presentes",
+  "color": "#38bdf8",
+  "descripcion": "El centro neurálgico de toda mi inspiración. Lo vamos a lograr chicos...",
+  "metrica": {
+    "etiqueta": "Motor del proyecto",
+    "valor": "100%",
+    "porcentaje": 100,
+    "tendencia": "Por ustedes"
+  },
+  "objetivo3D": "retratos-hijos",
+  "items": [
+    {
+      "titulo": "Alexander",
+      "detalle": "Retrato en marco azul sobre el escritorio principal",
+      "tag": "Azul"
+    },
+    {
+      "titulo": "Dimas",
+      "detalle": "Retrato en marco rojo sobre el escritorio principal",
+      "tag": "Rojo"
+    }
+  ]
+}
+

@@ -1,0 +1,40 @@
+{
+  "id": "desk-principal",
+  "nombre": "Desk Principal",
+  "codigo": "ACT-DESK-01",
+  "categoria": "Estación Central CLÚSTER",
+  "estado": "Activo",
+  "color": "#00f0ff",
+  "descripcion": "Centro de mando principal con 4 pantallas interactivas en arco: Tecnológico, Soporte, Educativo y Turístico.",
+  "metrica": {
+    "etiqueta": "Pantallas conectadas",
+    "valor": "4 módulos",
+    "porcentaje": 100,
+    "tendencia": "Interactivo"
+  },
+  "fuenteDatos": "./datos.json",
+  "objetivo3D": "pantallas-arco",
+  "items": [
+    {
+      "titulo": "Tecnológico",
+      "detalle": "Páginas web, bases de datos y herramientas personalizadas de gestión",
+      "tag": "Web"
+    },
+    {
+      "titulo": "Soporte",
+      "detalle": "Cámaras web, servidores, computadoras y recuperación de información",
+      "tag": "Infra"
+    },
+    {
+      "titulo": "Educativo",
+      "detalle": "Videos sobre investigaciones históricas y geográficas",
+      "tag": "Video"
+    },
+    {
+      "titulo": "Turístico",
+      "detalle": "Recorridos por sitios emblemáticos de nuestra tierra",
+      "tag": "Mapa"
+    }
+  ]
+}
+

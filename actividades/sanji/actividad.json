@@ -1,0 +1,36 @@
+{
+  "id": "sanji",
+  "nombre": "Sanji",
+  "codigo": "ACT-PET-01",
+  "categoria": "Perro del Estudio",
+  "estado": "En línea",
+  "color": "#ff9f1c",
+  "descripcion": "Hola, soy Sanji y soy el nuevo integrante del equipo. Soy un perro entrenado y muy obediente (la mayoría del tiempo). Si me ves en la calle con gusto te saludaré, pero mucho cuidado con llegar a la casa sin avisar, tengo órdenes estrictas de custodiar el perímetro. Actualmente me estoy capacitando para acompañar a Mi Alfa a sus incursiones en la montaña, pero aún no estoy listo.",
+  "metrica": {
+    "etiqueta": "Entrenamiento de ruta",
+    "valor": "En progreso",
+    "porcentaje": 68,
+    "tendencia": "Guardia activo"
+  },
+  "foto": "./personajes/perro/WhatsApp Image 2026-12-23 at 7.55.03 AM.jpeg",
+  "objetivo3D": "perro",
+  "acciones": [
+    {
+      "etiqueta": "Ayudar",
+      "tipo": "pendiente",
+      "mensaje": "Próximamente definiremos la función de ayuda para Sanji."
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Custodia del perímetro",
+      "detalle": "Amigable en la calle, protector y atento en casa junto a Mi Alfa",
+      "tag": "Rol"
+    },
+    {
+      "titulo": "Próxima meta",
+      "detalle": "Preparándose para acompañar a Mi Alfa a las montañas de La Guaira",
+      "tag": "Ruta"
+    }
+  ]
+}

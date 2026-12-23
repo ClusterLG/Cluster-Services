@@ -1,0 +1,32 @@
+{
+  "id": "bunker-digital",
+  "nombre": "Búnker Digital 4.0",
+  "codigo": "ACT-ORI-01",
+  "categoria": "Casa Matriz",
+  "estado": "Honor eterno",
+  "color": "#00f5c4",
+  "descripcion": "Nunca olvides de dónde vienes ni las decisiones que tomaste. Honor a nuestra casa matriz Búnker Digital 4.0 por todo el conocimiento otorgado.",
+  "metrica": {
+    "etiqueta": "Legado",
+    "valor": "Origen",
+    "porcentaje": 100,
+    "tendencia": "Casa matriz"
+  },
+  "objetivo3D": "cuadro-bunker",
+  "acciones": [
+    {
+      "etiqueta": "Visitar Búnker Digital 4.0",
+      "badge": "Web ↗",
+      "tipo": "externo",
+      "url": "https://www.bunkerdigital40.com/"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Base y formación",
+      "detalle": "Conocimiento, disciplina y visión estratégica que dieron origen a CLÚSTER.",
+      "tag": "Origen"
+    }
+  ]
+}
+

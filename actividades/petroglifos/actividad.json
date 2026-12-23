@@ -1,0 +1,36 @@
+{
+  "id": "petroglifos",
+  "nombre": "Petroglifos de La Guaira",
+  "codigo": "ACT-PAT-01",
+  "categoria": "Patrimonio Aborigen",
+  "estado": "En exploración",
+  "color": "#c77dff",
+  "descripcion": "¿Sabías que se han descubierto varias piedras talladas por los aborígenes en nuestro estado? Aunque Carayaca y El Junco tienen la mayor cantidad de petroglifos descubiertos, existen otros vistos por nosotros mismos en Carmen de Uria y estamos seguros que existe un camino secreto, aún oculto en las montañas que usaban nuestros aborígenes y que debe estar plagado de estas rocas talladas. ¿Te animas a descubrirlas con nosotros?",
+  "metrica": {
+    "etiqueta": "Zonas registradas",
+    "valor": "3+ sectores",
+    "porcentaje": 88,
+    "tendencia": "Ruta en estudio"
+  },
+  "objetivo3D": "mural-petroglifos",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Carayaca y El Junco",
+      "detalle": "Sectores con mayor concentración de piedras talladas descubiertas en el estado",
+      "tag": "Hallazgos"
+    },
+    {
+      "titulo": "Carmen de Uria",
+      "detalle": "Petroglifos observados en campo por nuestro equipo en busca de nuevas rutas",
+      "tag": "Campo"
+    }
+  ]
+}
+

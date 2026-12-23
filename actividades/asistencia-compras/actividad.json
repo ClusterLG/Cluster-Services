@@ -1,0 +1,36 @@
+{
+  "id": "asistencia-compras",
+  "nombre": "Asistencia de Compras",
+  "codigo": "ACT-HW-01",
+  "categoria": "Hardware & Asesoría",
+  "estado": "En línea",
+  "color": "#00f0ff",
+  "descripcion": "En Clúster recomendamos a nuestros clientes que si no conocen de tecnología nos contacten y nosotros compramos por ellos. De nada sirve que compres algo que no soluciona tu problema o que sea de una marca que no disponga de la opción que tú necesitas, no dudes en escribirnos.",
+  "metrica": {
+    "etiqueta": "Compra inteligente",
+    "valor": "Asesoría total",
+    "porcentaje": 98,
+    "tendencia": "Sin errores"
+  },
+  "objetivo3D": "mesa-hardware",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Componentes verificados",
+      "detalle": "Discos duros, fuentes de poder, tarjetas madres, memorias y gabinetes",
+      "tag": "Hardware"
+    },
+    {
+      "titulo": "Compatibilidad garantizada",
+      "detalle": "Elegimos exactamente la marca y modelo que resuelve tu necesidad",
+      "tag": "Asesoría"
+    }
+  ]
+}
+

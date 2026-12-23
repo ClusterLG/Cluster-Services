@@ -1,0 +1,48 @@
+{
+  "id": "senderismo",
+  "nombre": "Rutas Turísticas",
+  "codigo": "ACT-OUT-01",
+  "categoria": "Senderismo · La Guaira",
+  "estado": "En ruta",
+  "color": "#2a9d8f",
+  "descripcion": "Porque no todo es trabajo, en Clúster nos gusta conocer cada centímetro de nuestro territorio, por lo que ocasionalmente visitamos distintos sitios de La Guaira que estoy seguro que aún no visitas. ¿Te animas a acompañarme?",
+  "notaExtra": "¿Eres muy flojo y no te gusta caminar? 😄 No hay detalle, disfrútalo desde mis redes.",
+  "metrica": {
+    "etiqueta": "Terreno explorado",
+    "valor": "Ríos + Montaña",
+    "porcentaje": 95,
+    "tendencia": "La Guaira"
+  },
+  "objetivo3D": "rincon-senderismo",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    },
+    {
+      "etiqueta": "YouTube",
+      "badge": "Horizontal",
+      "tipo": "youtube",
+      "url": "https://www.youtube.com/@cluster_lg"
+    },
+    {
+      "etiqueta": "TikTok",
+      "badge": "Vertical",
+      "tipo": "tiktok",
+      "url": "https://www.tiktok.com/@cluster_lg"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Ríos y pozas de montaña",
+      "detalle": "Caminatas siguiendo cauces de agua cristalina y rutas naturales de La Guaira",
+      "tag": "Ríos"
+    },
+    {
+      "titulo": "Senderos y miradores",
+      "detalle": "Recorridos locales capturados en video para compartir en YouTube y TikTok",
+      "tag": "Turismo"
+    }
+  ]
+}

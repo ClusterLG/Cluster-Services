@@ -1,0 +1,29 @@
+{
+  "id": "perro",
+  "nombre": "Sanji",
+  "rol": "Compañero fiel del estudio",
+  "estilo": "Low-poly moderno basado en foto real",
+  "fotoReferencia": "./personajes/perro/WhatsApp Image 2026-12-23 at 7.55.03 AM.jpeg",
+  "colores": {
+    "pelajePrincipal": "#f2f0ea",
+    "pelajePecho": "#f7f5f0",
+    "manchasCabeza": "#8f4d28",
+    "hocico": "#f0eee8",
+    "nariz": "#181514",
+    "orejas": "#6a371d",
+    "ojos": "#12100f",
+    "collar": "#00f0ff",
+    "cama": "#1b2640",
+    "camaBorde": "#00f0ff"
+  },
+  "ubicacion": {
+    "posicion": [3.55, 0, 2.75],
+    "rotacionY": -0.78
+  },
+  "animacion": {
+    "colaVelocidad": 7.5,
+    "colaAmplitud": 0.42,
+    "respiracionVelocidad": 2.4,
+    "orejasMovimiento": true
+  }
+}

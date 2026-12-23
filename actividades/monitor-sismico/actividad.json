@@ -1,0 +1,37 @@
+{
+  "id": "monitor-sismico",
+  "nombre": "Monitor Sísmico",
+  "codigo": "ACT-GEO-01",
+  "categoria": "Proyecto de EhYenma",
+  "estado": "En monitoreo",
+  "color": "#ff4d6d",
+  "descripcion": "Visualización animada inspirada en el proyecto Monitor Sísmico creado por nuestro amigo EhYenma, dedicado al seguimiento de actividad sísmica con mapas interactivos, epicentros y lectura en tiempo real.",
+  "metrica": {
+    "etiqueta": "Seguimiento",
+    "valor": "Tiempo real",
+    "porcentaje": 94,
+    "tendencia": "by EhYenma"
+  },
+  "objetivo3D": "pantalla-sismica",
+  "acciones": [
+    {
+      "etiqueta": "Visitar Monitor Sísmico",
+      "badge": "Web ↗",
+      "tipo": "externo",
+      "url": "https://ehyenmanft.github.io/monitor-sismico/"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Mapa de epicentros y ondas",
+      "detalle": "Seguimiento visual de pulsos sísmicos y fallas sobre el territorio y el Mar Caribe",
+      "tag": "Mapa"
+    },
+    {
+      "titulo": "Sismograma en vivo",
+      "detalle": "Gráfica de señal sísmica animada en tiempo real dentro de la habitación 3D",
+      "tag": "Señal"
+    }
+  ]
+}
+

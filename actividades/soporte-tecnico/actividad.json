@@ -1,0 +1,37 @@
+{
+  "id": "soporte-tecnico",
+  "screenId": "tecnologico",
+  "nombre": "Soporte Técnico",
+  "codigo": "CLU-TEC-01",
+  "categoria": "Tecnología a Medida",
+  "estado": "En línea",
+  "color": "#00f0ff",
+  "descripcion": "En Clúster nuestra mayor fortaleza es la tecnología, creamos herramientas específicas para cada problema que tengas. ¿Tardas mucho realizando una tarea? ¿El personal que tienes olvida hacer algo? Crea un soporte especializado para tus actividades.",
+  "metrica": {
+    "etiqueta": "Enfoque principal",
+    "valor": "A medida",
+    "porcentaje": 100,
+    "tendencia": "Soluciones reales"
+  },
+  "objetivo3D": "pantalla-azul",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Herramientas personalizadas",
+      "detalle": "Automatizaciones y sistemas hechos específicamente para tu flujo de trabajo",
+      "tag": "Sistema"
+    },
+    {
+      "titulo": "Páginas web y bases de datos",
+      "detalle": "Desarrollo moderno, rápido y organizado para gestionar tus actividades",
+      "tag": "Web"
+    }
+  ]
+}
+

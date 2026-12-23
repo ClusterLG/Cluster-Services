@@ -1,0 +1,37 @@
+{
+  "id": "investigaciones-trabajos",
+  "screenId": "educativo",
+  "nombre": "Investigaciones y Trabajos",
+  "codigo": "CLU-EDU-03",
+  "categoria": "Producción Académica & Pro",
+  "estado": "En línea",
+  "color": "#c77dff",
+  "descripcion": "En Clúster entendemos que horas haciendo un trabajo no es igual a horas de aprendizaje, creamos material para que tus investigaciones y presentaciones sean completamente profesionales. Usa tus horas para ensayar que de la investigación, el trabajo y la presentación me encargo yo.",
+  "metrica": {
+    "etiqueta": "Calidad de entrega",
+    "valor": "Profesional",
+    "porcentaje": 96,
+    "tendencia": "Ahorra tiempo"
+  },
+  "objetivo3D": "pantalla-morada",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Investigación documentada",
+      "detalle": "Búsqueda, estructuración y redacción clara para cualquier tema",
+      "tag": "Estudio"
+    },
+    {
+      "titulo": "Presentaciones de impacto",
+      "detalle": "Diseño limpio y profesional listo para exponer con seguridad",
+      "tag": "Diseño"
+    }
+  ]
+}
+

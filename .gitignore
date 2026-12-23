@@ -1,0 +1,9 @@
+# Privacidad: excluir currículos PDF con datos personales sensibles (correo, teléfono, cédula, dirección)
+curriculo/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+

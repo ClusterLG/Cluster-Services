@@ -1,0 +1,29 @@
+{
+  "id": "creador",
+  "nombre": "Creador de CLÚSTER",
+  "rol": "Operador único del estudio",
+  "estilo": "Low-poly moderno cyberpunk",
+  "colores": {
+    "piel": "#e6b89c",
+    "chaqueta": "#132a4f",
+    "franjaNeon": "#00f0ff",
+    "pantalon": "#1b2236",
+    "cabello": "#1b1721"
+  },
+  "materiales": {
+    "pielRoughness": 0.72,
+    "chaquetaRoughness": 0.5,
+    "franjaEmissiveIntensity": 0.85,
+    "pantalonRoughness": 0.78,
+    "cabelloRoughness": 0.65
+  },
+  "pose": {
+    "posicionLocal": [0, 0.56, 0.02],
+    "estado": "Sentado frente a la mega estación central"
+  },
+  "animacion": {
+    "siguePantallaSeleccionada": true,
+    "respiracionAmplitud": 0.035,
+    "tecleoVelocidad": 7.2
+  }
+}

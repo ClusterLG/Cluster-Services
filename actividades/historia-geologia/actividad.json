@@ -1,0 +1,37 @@
+{
+  "id": "historia-geologia",
+  "screenId": "turistico",
+  "nombre": "Historia y Geología Local",
+  "codigo": "CLU-TUR-04",
+  "categoria": "Cronistas de La Guaira",
+  "estado": "En línea",
+  "color": "#ff9f1c",
+  "descripcion": "En Clúster formamos parte de la red de Cronistas de La Guaira, y junto a nuestro proyecto de Google Guide queremos llevar al dominio público la verdadera historia de cada rincón de La Guaira.",
+  "metrica": {
+    "etiqueta": "Alcance local",
+    "valor": "La Guaira",
+    "porcentaje": 92,
+    "tendencia": "Dominio público"
+  },
+  "objetivo3D": "pantalla-mostaza",
+  "acciones": [
+    {
+      "etiqueta": "Saber más",
+      "tipo": "pendiente",
+      "mensaje": "Próximamente definiremos el destino del botón Saber más."
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Red de Cronistas",
+      "detalle": "Investigación y difusión de la memoria histórica local",
+      "tag": "Historia"
+    },
+    {
+      "titulo": "Google Guide",
+      "detalle": "Geolocalización y documentación pública de sitios emblemáticos",
+      "tag": "Mapa"
+    }
+  ]
+}
+

@@ -1,0 +1,36 @@
+{
+  "id": "archivo-investigacion",
+  "nombre": "Archivo de Investigación",
+  "codigo": "ACT-ARC-01",
+  "categoria": "Digitalización & Historia",
+  "estado": "En línea",
+  "color": "#e9c46a",
+  "descripcion": "En Clúster constantemente estamos digitalizando y llevando a una base de datos completamente personalizada toda la historia de Venezuela, desde cartas hasta mapas y distintos libros. Si quieres que tu libro forme parte de nuestra colección o si estás buscando alguna información en concreto puedes escribirme.",
+  "metrica": {
+    "etiqueta": "Colección digital",
+    "valor": "En crecimiento",
+    "porcentaje": 90,
+    "tendencia": "Base personalizada"
+  },
+  "objetivo3D": "estante-archivo",
+  "acciones": [
+    {
+      "etiqueta": "Contactar por WhatsApp",
+      "tipo": "whatsapp",
+      "url": "https://wa.me/584129031966"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Digitalización de archivos",
+      "detalle": "Cartas, mapas históricos, planos y libros preservados en formato digital",
+      "tag": "Archivo"
+    },
+    {
+      "titulo": "Búsqueda personalizada",
+      "detalle": "Escríbenos si buscas un dato concreto o quieres sumar tu libro a la colección",
+      "tag": "Consulta"
+    }
+  ]
+}
+
