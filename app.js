@@ -5402,9 +5402,9 @@ function selectAspect(aspectId) {
 
   // Giro rápido / brusco (0.38s con curva easeOutExpo)
   if (window.innerWidth <= 780) {
-    // Desplazar levemente a la derecha del monitor para centrarlo en la mitad izquierda libre
-    const mobileScreenTarget = screenWorldPos.clone().add(rightVec.clone().normalize().multiplyScalar(0.95));
-    startCameraTween(destPos, mobileScreenTarget, 1.5, 0.38, true);
+    // Centrar el monitor en la mitad superior libre sobre la tarjeta horizontal inferior
+    const mobileScreenTarget = screenWorldPos.clone().add(new THREE.Vector3(0, -1.25, 0));
+    startCameraTween(destPos, mobileScreenTarget, 1.55, 0.38, true);
   } else {
     startCameraTween(destPos, focusTarget, 2.38, 0.38, true);
   }
@@ -5422,10 +5422,8 @@ function selectActivity(activityId) {
 
   const isMobile = window.innerWidth <= 780;
   if (isMobile) {
-    // En móvil, dejar el objeto y al personaje bien encuadrados en el lado izquierdo libre
-    const viewDir = entry.focusTarget.clone().sub(entry.focusPos).normalize();
-    const camRight = new THREE.Vector3().crossVectors(viewDir, new THREE.Vector3(0, 1, 0)).normalize();
-    const mobileTarget = entry.focusTarget.clone().add(camRight.multiplyScalar(1.05));
+    // En móvil, centrar el objeto y al personaje en la mitad superior libre sobre la tarjeta inferior
+    const mobileTarget = entry.focusTarget.clone().add(new THREE.Vector3(0, -1.2, 0));
     startCameraTween(entry.focusPos, mobileTarget, entry.focusZoom * 0.78, 0.48, true);
   } else {
     startCameraTween(entry.focusPos, entry.focusTarget, entry.focusZoom, 0.48, true);
