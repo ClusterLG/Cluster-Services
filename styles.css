@@ -1270,14 +1270,16 @@ body {
   }
 
   .mobile-act-btn {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border-radius: 50%;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     color: var(--text-primary);
     border: 1px solid color-mix(in srgb, var(--act-color, #00f0ff) 42%, rgba(255, 255, 255, 0.14));
     background: rgba(9, 16, 32, 0.78);

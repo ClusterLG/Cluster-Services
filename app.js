@@ -5453,8 +5453,8 @@ function updatePointerNDC(event) {
   pointerNDC.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 }
 
-function performRaycast() {
-  if (!isPointerOverCanvas || interactiveMeshes.length === 0) return null;
+function performRaycast(force = false) {
+  if ((!force && !isPointerOverCanvas) || interactiveMeshes.length === 0) return null;
   raycaster.setFromCamera(pointerNDC, camera);
   const hits = raycaster.intersectObjects(interactiveMeshes, false);
   if (hits.length > 0) {
@@ -5466,6 +5466,7 @@ function performRaycast() {
 }
 
 renderer.domElement.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') return;
   isPointerOverCanvas = true;
   updatePointerNDC(event);
 
@@ -5508,15 +5509,19 @@ renderer.domElement.addEventListener('pointerleave', () => {
 });
 
 renderer.domElement.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary) return;
+  isPointerOverCanvas = true;
   pointerDownPos.set(event.clientX, event.clientY);
 });
 
 renderer.domElement.addEventListener('pointerup', (event) => {
+  if (!event.isPrimary) return;
   const moved = Math.hypot(event.clientX - pointerDownPos.x, event.clientY - pointerDownPos.y);
-  if (moved > 6) return;
+  const maxMove = event.pointerType === 'touch' ? 16 : 6;
+  if (moved > maxMove) return;
 
   updatePointerNDC(event);
-  const hit = performRaycast();
+  const hit = performRaycast(true);
   if (hit) {
     if (hit.type === 'aspect') selectAspect(hit.id);
     else selectActivity(hit.id);
