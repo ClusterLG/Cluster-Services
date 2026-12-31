@@ -1,0 +1,12 @@
+{
+  "id": "sector-hotelero-2014-2020",
+  "padre": "leonardo-morales",
+  "titulo": "Sector Hotelero (2014 – 2020)",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}

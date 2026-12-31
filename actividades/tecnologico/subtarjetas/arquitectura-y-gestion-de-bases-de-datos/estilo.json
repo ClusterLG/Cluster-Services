@@ -1,0 +1,12 @@
+{
+  "id": "arquitectura-y-gestion-de-bases-de-datos",
+  "padre": "tecnologico",
+  "titulo": "Arquitectura y gestión de bases de datos",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}

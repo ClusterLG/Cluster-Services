@@ -1,0 +1,12 @@
+{
+  "id": "documentales",
+  "padre": "archivo-investigacion",
+  "titulo": "Documentales",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}

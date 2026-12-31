@@ -1,0 +1,12 @@
+{
+  "id": "produccion-narrativa-y-edicion-visual",
+  "padre": "educativo",
+  "titulo": "Producción narrativa y edición visual",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}

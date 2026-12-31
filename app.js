@@ -5391,6 +5391,74 @@ function renderDetailPanel(asp) {
     play: '<circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>'
   };
 
+const subcardStyleCache = new Map();
+
+function slugifySubcard(text) {
+  return String(text || 'item')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'item';
+}
+
+function applySubcardStyle(li, ownerId, itemTitle) {
+  const slug = slugifySubcard(itemTitle);
+  const folderPath = `./actividades/${ownerId}/subtarjetas/${slug}`;
+  const cacheKey = `${ownerId}/${slug}`;
+
+  const renderStyle = (style) => {
+    if (!style || !li.isConnected) return;
+    if (style.bordeColor) {
+      li.style.setProperty('--task-color', style.bordeColor);
+      li.style.borderColor = style.bordeColor;
+    }
+    if (style.colorTexto) {
+      li.style.color = style.colorTexto;
+    }
+    if (style.fondoImagen) {
+      const imgUrl = /^https?:\/\//i.test(style.fondoImagen) || style.fondoImagen.startsWith('./')
+        ? style.fondoImagen
+        : `${folderPath}/${style.fondoImagen}`;
+
+      let bgLayer = li.querySelector('.task-bg-layer');
+      if (!bgLayer) {
+        bgLayer = document.createElement('div');
+        bgLayer.className = 'task-bg-layer';
+        li.prepend(bgLayer);
+      }
+      bgLayer.style.backgroundImage = `url("${imgUrl}")`;
+      bgLayer.style.backgroundPosition = style.fondoPosicion || 'center';
+      bgLayer.style.backgroundSize = style.fondoSize || 'cover';
+      const op = typeof style.fondoOpacidad === 'number' ? style.fondoOpacidad : 0.45;
+      bgLayer.style.opacity = String(Math.max(0, Math.min(1, op)));
+
+      let overlay = li.querySelector('.task-overlay-layer');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'task-overlay-layer';
+        bgLayer.after(overlay);
+      }
+      overlay.style.background = style.overlayColor || 'rgba(5, 10, 22, 0.52)';
+    }
+  };
+
+  if (subcardStyleCache.has(cacheKey)) {
+    renderStyle(subcardStyleCache.get(cacheKey));
+    return;
+  }
+
+  fetch(`${folderPath}/estilo.json`, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((style) => {
+      subcardStyleCache.set(cacheKey, style);
+      renderStyle(style);
+    })
+    .catch(() => {
+      subcardStyleCache.set(cacheKey, null);
+    });
+}
+
   asp.items.forEach((item) => {
     const li = document.createElement('li');
     li.className = item.icono ? 'task-item has-icon' : 'task-item';
@@ -5419,6 +5487,7 @@ function renderDetailPanel(asp) {
       </div>
     `;
     listEl.appendChild(li);
+    applySubcardStyle(li, asp.id, item.titulo);
   });
 
   detailPanel.classList.add('is-open');

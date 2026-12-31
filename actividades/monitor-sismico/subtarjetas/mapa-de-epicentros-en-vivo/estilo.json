@@ -1,0 +1,12 @@
+{
+  "id": "mapa-de-epicentros-en-vivo",
+  "padre": "monitor-sismico",
+  "titulo": "Mapa de epicentros en vivo",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}
