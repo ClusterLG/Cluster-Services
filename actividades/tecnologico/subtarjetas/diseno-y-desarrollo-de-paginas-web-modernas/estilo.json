@@ -1,0 +1,12 @@
+{
+  "id": "diseno-y-desarrollo-de-paginas-web-modernas",
+  "padre": "tecnologico",
+  "titulo": "Diseño y desarrollo de páginas web modernas",
+  "fondoImagen": "",
+  "fondoOpacidad": 0.45,
+  "fondoPosicion": "center",
+  "fondoSize": "cover",
+  "overlayColor": "rgba(5, 10, 22, 0.52)",
+  "bordeColor": "",
+  "colorTexto": ""
+}
