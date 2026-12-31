@@ -434,72 +434,94 @@ body {
   opacity: 0.85;
 }
 
-/* Panel lateral deslizable — Tarjeta HUD gamificada */
+/* Panel superior — Menú de acción estilo videojuego */
 .detail-panel {
   position: absolute;
-  top: 78px;
-  right: 16px;
-  bottom: 74px;
-  width: 372px;
-  max-width: calc(100vw - 32px);
-  padding: 18px 18px 16px;
+  top: 14px;
+  left: 264px;
+  right: 164px;
+  bottom: auto;
+  width: auto;
+  max-width: 1180px;
+  max-height: 46vh;
+  margin: 0 auto;
+  padding: 14px 18px 16px;
   border-radius: 14px;
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
   background:
-    linear-gradient(165deg, color-mix(in srgb, var(--station-accent) 11%, rgba(9, 16, 32, 0.9)) 0%, rgba(6, 11, 24, 0.9) 52%),
+    linear-gradient(135deg, color-mix(in srgb, var(--station-accent) 16%, rgba(7, 13, 28, 0.94)) 0%, rgba(5, 10, 22, 0.92) 56%, color-mix(in srgb, var(--station-accent) 9%, rgba(6, 12, 26, 0.94)) 100%),
     var(--glass-bg-strong);
-  border: 1px solid color-mix(in srgb, var(--station-accent) 52%, rgba(255, 255, 255, 0.14));
+  border: 1px solid color-mix(in srgb, var(--station-accent) 62%, rgba(255, 255, 255, 0.18));
   box-shadow:
-    0 20px 56px rgba(0, 0, 0, 0.65),
-    0 0 32px color-mix(in srgb, var(--station-accent) 18%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    0 22px 60px rgba(0, 0, 0, 0.72),
+    0 0 38px color-mix(in srgb, var(--station-accent) 24%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) auto;
+  grid-template-areas:
+    "header header"
+    "status status"
+    "desc actions"
+    "feedback feedback"
+    "metric metric"
+    "tasks tasks";
+  align-items: center;
+  gap: 8px 16px;
   overflow-x: hidden;
   overflow-y: auto;
-  transform: translateX(calc(100% + 32px)) scale(0.97);
+  z-index: 30;
+  transform: translateY(calc(-100% - 28px)) scale(0.96);
   opacity: 0;
-  transition: transform 0.34s cubic-bezier(0.2, 1.15, 0.32, 1), opacity 0.26s ease;
+  transition: transform 0.34s cubic-bezier(0.18, 1.18, 0.3, 1), opacity 0.24s ease;
 }
 
 .detail-panel::before {
   content: "";
-  position: sticky;
-  top: -18px;
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 3px;
-  margin: -18px -18px 4px;
-  flex-shrink: 0;
-  background: linear-gradient(90deg, var(--station-accent), color-mix(in srgb, var(--station-accent) 30%, #ffffff), transparent 85%);
-  box-shadow: 0 0 14px var(--station-accent);
+  background: linear-gradient(90deg, var(--station-accent), #ffffff 42%, var(--station-accent) 78%, transparent);
+  box-shadow: 0 0 18px var(--station-accent);
+  pointer-events: none;
 }
 
 .detail-panel.is-open {
-  transform: translateX(0) scale(1);
+  transform: translateY(0) scale(1);
   opacity: 1;
 }
 
+.detail-panel .panel-header { grid-area: header; align-items: center; }
+.detail-panel .panel-status-row { grid-area: status; justify-content: flex-start; gap: 12px; }
+.detail-panel .description-card { grid-area: desc; padding: 9px 12px; }
+.detail-panel .panel-actions { grid-area: actions; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.detail-panel .panel-action-feedback { grid-area: feedback; }
+.detail-panel .metric-card { grid-area: metric; padding: 9px 12px; }
+.detail-panel .tasks-section { grid-area: tasks; gap: 8px; }
+
 .detail-panel.is-open .description-card,
+.detail-panel.is-open .panel-actions,
 .detail-panel.is-open .metric-card,
 .detail-panel.is-open .task-item {
-  animation: hudCardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hudActionDrop 0.34s cubic-bezier(0.2, 1.2, 0.32, 1) both;
 }
 
+.detail-panel.is-open .panel-actions { animation-delay: 0.05s; }
 .detail-panel.is-open .task-item:nth-child(1) { animation-delay: 0.06s; }
 .detail-panel.is-open .task-item:nth-child(2) { animation-delay: 0.11s; }
 .detail-panel.is-open .task-item:nth-child(3) { animation-delay: 0.16s; }
 .detail-panel.is-open .task-item:nth-child(4) { animation-delay: 0.21s; }
 .detail-panel.is-open .task-item:nth-child(5) { animation-delay: 0.26s; }
 
-@keyframes hudCardIn {
+@keyframes hudActionDrop {
   from {
     opacity: 0;
-    transform: translateX(14px);
+    transform: translateY(-10px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -614,29 +636,78 @@ body {
 }
 
 .panel-action-btn {
-  display: flex;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--btn-accent, var(--station-accent)) 48%, rgba(255, 255, 255, 0.14));
-  background: color-mix(in srgb, var(--btn-accent, var(--station-accent)) 14%, rgba(12, 20, 38, 0.72));
-  color: #f4f8ff;
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 600;
+  gap: 12px;
+  width: auto;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  border: 1.5px solid color-mix(in srgb, var(--btn-accent, var(--station-accent)) 85%, #ffffff);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--btn-accent, var(--station-accent)) 42%, #0a1226) 0%,
+    color-mix(in srgb, var(--btn-accent, var(--station-accent)) 22%, #060b18) 100%
+  );
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 22px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 42%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  animation: ctaPulseGlow 2.4s ease-in-out infinite;
+  transition: transform 0.18s cubic-bezier(0.2, 1.25, 0.32, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.panel-action-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.28) 50%, transparent 72%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.panel-action-btn:hover::after {
+  transform: translateX(120%);
 }
 
 .panel-action-btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--btn-accent, var(--station-accent));
-  background: color-mix(in srgb, var(--btn-accent, var(--station-accent)) 24%, rgba(12, 20, 38, 0.86));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 28%, transparent);
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.12);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 32px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 68%, transparent);
+}
+
+.panel-action-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes ctaPulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.45),
+      0 0 18px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 36%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.5),
+      0 0 30px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 64%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
 }
 
 .panel-action-left {
@@ -803,9 +874,9 @@ body {
 
 .tasks-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
 }
 
 .task-item {
@@ -1108,93 +1179,16 @@ body {
   transform: translateX(3px);
 }
 
-/* Botones flotantes de acción — Hotbar de acciones gamificada */
+/* Ocultar el botón único flotante inferior: ahora el CTA principal acompaña al servicio y su descripción en la parte superior */
 .floating-actions {
-  position: absolute;
-  left: 16px;
-  bottom: 64px;
-  z-index: 26;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  max-width: calc(100vw - 410px);
-  pointer-events: auto;
-}
-
-.floating-actions[hidden] {
-  display: none;
-}
-
-.floating-actions .panel-action-btn {
-  position: relative;
-  overflow: hidden;
-  width: auto;
-  padding: 10px 16px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border-radius: 10px;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  border: 1px solid color-mix(in srgb, var(--btn-accent, var(--station-accent)) 68%, rgba(255, 255, 255, 0.2));
-  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-accent, var(--station-accent)) 28%, rgba(6, 12, 24, 0.92)), rgba(6, 12, 24, 0.88));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.5),
-    0 0 22px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 32%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  animation: hudActionPop 0.28s cubic-bezier(0.2, 1.25, 0.32, 1) both;
-}
-
-.floating-actions .panel-action-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
-  transform: translateX(-110%);
-  transition: transform 0.5s ease;
-  pointer-events: none;
-}
-
-.floating-actions .panel-action-btn:hover::after {
-  transform: translateX(110%);
-}
-
-.floating-actions .panel-action-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow:
-    0 14px 28px rgba(0, 0, 0, 0.55),
-    0 0 28px color-mix(in srgb, var(--btn-accent, var(--station-accent)) 48%, transparent);
-}
-
-.floating-actions .panel-action-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-@keyframes hudActionPop {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.floating-feedback {
-  padding: 7px 12px;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  color: #ffffff;
-  background: rgba(6, 12, 24, 0.88);
-  border: 1px solid color-mix(in srgb, var(--station-accent) 45%, transparent);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  display: none !important;
 }
 
 .detail-panel .panel-actions {
+  display: flex;
+}
+
+.detail-panel .panel-actions[hidden] {
   display: none;
 }
 
@@ -1440,30 +1434,63 @@ body {
   }
 
   .detail-panel {
-    top: auto;
-    bottom: 162px;
+    top: 62px;
+    bottom: auto;
     left: 10px;
     right: 10px;
     width: auto;
     min-width: 0;
     max-width: none;
     height: auto;
-    max-height: 33vh;
+    max-height: 44vh;
     padding: 12px 13px;
     gap: 8px;
     border-radius: 14px;
     clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    background: rgba(7, 13, 26, 0.8);
+    background: rgba(7, 13, 26, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "status"
+      "desc"
+      "actions"
+      "feedback"
+      "metric"
+      "tasks";
     overflow-x: hidden;
     overflow-y: auto;
-    transform: translateY(calc(100% + 190px));
+    transform: translateY(calc(-100% - 80px));
   }
 
-  .detail-panel::before {
-    top: -12px;
-    margin: -12px -13px 2px;
+  .detail-panel.is-open {
+    transform: translateY(0);
+  }
+
+  .detail-panel .panel-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+
+  .detail-panel .panel-actions[hidden] {
+    display: none;
+  }
+
+  .detail-panel .panel-action-btn {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+  }
+
+  .detail-panel .tasks-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 
   .detail-panel .panel-header > div,
@@ -1551,9 +1578,5 @@ body {
   .detail-panel .panel-footer .btn-sm {
     padding: 6px 8px;
     font-size: 0.68rem;
-  }
-
-  .detail-panel.is-open {
-    transform: translateY(0);
   }
 }
