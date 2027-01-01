@@ -37,6 +37,8 @@ let animatedScreens = [];
 let serverLeds = [];
 let droneRig = null;
 let droneCurve = null;
+let droneFocus = null;      // { anchorPos, lookTarget, rightVec, zoom }
+let droneCamActive = false; // cámara en primera persona montada en el dron
 let vacuumRig = null;
 let particlesMesh = null;
 let holoRings = [];
@@ -133,6 +135,8 @@ controls.update();
 
 controls.addEventListener('start', () => {
   cameraTween = null;
+  droneCamActive = false;
+  if (droneRig) droneRig.rig.visible = true;
 });
 
 /* Raycaster y puntero */
@@ -5634,6 +5638,9 @@ function returnAvatarHome() {
 function closeDetailPanel() {
   selectedAspectId = null;
   selectedActivityId = null;
+  droneFocus = null;
+  droneCamActive = false;
+  if (droneRig) droneRig.rig.visible = true;
   returnAvatarHome();
   const floatingActionsEl = document.getElementById('floating-actions');
   if (floatingActionsEl) {
@@ -5694,13 +5701,34 @@ function selectAspect(aspectId) {
   const rightVec = new THREE.Vector3(1, 0, 0).applyQuaternion(screenWorldQuat).normalize();
   const focusTarget = screenWorldPos.clone().add(rightVec.multiplyScalar(0.55));
 
-  // Giro rápido / brusco (0.38s con curva easeOutExpo)
+  // Posicionar al dron frente a la pantalla y activar cámara FPV del dron
+  const fpvDir = forwardNormal.clone();
+  const fpvAnchor = screenWorldPos
+    .clone()
+    .add(fpvDir.clone().multiplyScalar(5.8))
+    .add(new THREE.Vector3(0, 0.85, 0));
+  const fpvLookTarget = screenWorldPos.clone().add(new THREE.Vector3(0, 0.35, 0));
+  const fpvRight = new THREE.Vector3().crossVectors(
+    new THREE.Vector3(0, 1, 0),
+    fpvLookTarget.clone().sub(fpvAnchor).normalize()
+  ).normalize();
+
+  droneFocus = {
+    anchorPos: fpvAnchor,
+    lookTarget: fpvLookTarget,
+    rightVec: fpvRight,
+    phaseOffset: 0
+  };
+  droneCamActive = true;
+  if (droneRig) droneRig.rig.visible = true;
+
+  // Giro rápido / brusco (0.36s con curva easeOutExpo) hacia la cámara en primera persona del dron
   if (window.innerWidth <= 780) {
-    // Centrar el monitor en la mitad superior libre sobre la tarjeta horizontal inferior
-    const mobileScreenTarget = screenWorldPos.clone().add(new THREE.Vector3(0, -1.25, 0));
-    startCameraTween(destPos, mobileScreenTarget, 1.55, 0.38, true);
+    const mobileScreenTarget = fpvLookTarget.clone().add(new THREE.Vector3(0, -1.05, 0));
+    droneFocus.lookTarget = mobileScreenTarget;
+    startCameraTween(fpvAnchor, mobileScreenTarget, 1.85, 0.36, true);
   } else {
-    startCameraTween(destPos, focusTarget, 2.38, 0.38, true);
+    startCameraTween(fpvAnchor, fpvLookTarget, 2.55, 0.36, true);
   }
 }
 
@@ -5714,13 +5742,36 @@ function selectActivity(activityId) {
   renderDetailPanel(entry.data);
   updateActivePill();
 
+  // Calcular posición en el aire del dron enfocando la actividad
   const isMobile = window.innerWidth <= 780;
+  const viewDir = entry.focusPos.clone().sub(entry.focusTarget);
+  const viewDist = Math.max(2.6, viewDir.length());
+  const dirNorm = viewDir.normalize();
+  const fpvAnchor = entry.focusTarget.clone().add(dirNorm.multiplyScalar(viewDist * 0.88));
+  fpvAnchor.y = Math.max(1.85, fpvAnchor.y);
+
+  const fpvLookTarget = isMobile
+    ? entry.focusTarget.clone().add(new THREE.Vector3(0, -0.95, 0))
+    : entry.focusTarget.clone().add(new THREE.Vector3(0, 0.35, 0));
+
+  const fpvRight = new THREE.Vector3().crossVectors(
+    new THREE.Vector3(0, 1, 0),
+    fpvLookTarget.clone().sub(fpvAnchor).normalize()
+  ).normalize();
+
+  droneFocus = {
+    anchorPos: fpvAnchor,
+    lookTarget: fpvLookTarget,
+    rightVec: fpvRight,
+    phaseOffset: Math.random() * Math.PI * 2
+  };
+  droneCamActive = true;
+  if (droneRig) droneRig.rig.visible = true;
+
   if (isMobile) {
-    // En móvil, centrar el objeto y al personaje en la mitad superior libre sobre la tarjeta inferior
-    const mobileTarget = entry.focusTarget.clone().add(new THREE.Vector3(0, -1.2, 0));
-    startCameraTween(entry.focusPos, mobileTarget, entry.focusZoom * 0.78, 0.48, true);
+    startCameraTween(fpvAnchor, fpvLookTarget, entry.focusZoom * 0.92, 0.36, true);
   } else {
-    startCameraTween(entry.focusPos, entry.focusTarget, entry.focusZoom, 0.48, true);
+    startCameraTween(fpvAnchor, fpvLookTarget, Math.max(entry.focusZoom * 1.15, 2.35), 0.36, true);
   }
 }
 
@@ -5885,6 +5936,9 @@ function animate() {
 
     if (progress >= 1) {
       cameraTween = null;
+    } else if (droneCamActive && droneRig && progress > 0.72) {
+      // Ocultar suavemente el cuerpo del dron justo al entrar en su cámara en primera persona
+      droneRig.rig.visible = false;
     }
   }
 
@@ -6039,14 +6093,39 @@ function animate() {
     led.mat.color.copy(led.baseColor).multiplyScalar(bright);
   });
 
-  // 5. Dron autónomo patrullando sobre la mega estación
+  // 5. Dron autónomo: patrulla en vista general o se posiciona en el aire enfocando la actividad
   if (droneRig && droneCurve) {
-    const u = (elapsed * 0.065) % 1;
-    const pos = droneCurve.getPointAt(u);
-    const nextPos = droneCurve.getPointAt((u + 0.015) % 1);
-    pos.y += Math.sin(elapsed * 3.1) * 0.12;
-    droneRig.rig.position.copy(pos);
-    droneRig.rig.lookAt(nextPos.x, pos.y, nextPos.z);
+    if (droneFocus) {
+      const swayX = Math.sin(elapsed * 1.15 + (droneFocus.phaseOffset || 0)) * 0.28;
+      const swayY = Math.sin(elapsed * 2.1 + (droneFocus.phaseOffset || 0)) * 0.09;
+      const hoverPos = droneFocus.anchorPos
+        .clone()
+        .addScaledVector(droneFocus.rightVec, swayX)
+        .add(new THREE.Vector3(0, swayY, 0));
+
+      // El dron vuela rápidamente hacia el punto y se mantiene enfocando la actividad
+      droneRig.rig.position.lerp(hoverPos, Math.min(delta * 5.2, 1));
+      droneRig.rig.lookAt(droneFocus.lookTarget);
+
+      // Si la cámara está en primera persona en el lente del dron, sigue su flotabilidad lateral y vertical
+      if (droneCamActive && !cameraTween) {
+        droneRig.rig.visible = false;
+        camera.position.lerp(hoverPos, Math.min(delta * 4.8, 1));
+        const subtleLookOffset = droneFocus.rightVec.clone().multiplyScalar(swayX * 0.25);
+        controls.target.lerp(
+          droneFocus.lookTarget.clone().add(subtleLookOffset),
+          Math.min(delta * 4.8, 1)
+        );
+      }
+    } else {
+      droneRig.rig.visible = true;
+      const u = (elapsed * 0.065) % 1;
+      const pos = droneCurve.getPointAt(u);
+      const nextPos = droneCurve.getPointAt((u + 0.015) % 1);
+      pos.y += Math.sin(elapsed * 3.1) * 0.12;
+      droneRig.rig.position.copy(pos);
+      droneRig.rig.lookAt(nextPos.x, pos.y, nextPos.z);
+    }
     droneRig.halo.rotation.z += delta * 4.5;
   }
 
