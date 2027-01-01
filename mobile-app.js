@@ -249,6 +249,31 @@ export async function startMobileLiteApp() {
   root.hidden = false;
   showScreen(screenHome);
   if (loaderEl) loaderEl.classList.add('is-hidden');
+  startMobileEnergyPulses();
+}
+
+function startMobileEnergyPulses() {
+  function pulse() {
+    const delay = 600 + Math.random() * 950;
+    setTimeout(() => {
+      const activeScreen = document.querySelector('#mobile-lite-view .ml-screen:not([hidden])');
+      if (activeScreen) {
+        const candidates = Array.from(
+          activeScreen.querySelectorAll('.ml-tile-btn, .ml-act-card, .panel-action-btn, .ml-back-btn, .subcard-media-frame')
+        );
+        if (candidates.length > 0) {
+          const target = candidates[Math.floor(Math.random() * candidates.length)];
+          const isTileOrBtn = target.matches('.ml-tile-btn, .panel-action-btn, .ml-back-btn');
+          target.classList.remove('is-energized', 'is-edge-pulse');
+          void target.offsetWidth;
+          target.classList.add(isTileOrBtn ? 'is-energized' : 'is-edge-pulse');
+          setTimeout(() => target.classList.remove('is-energized', 'is-edge-pulse'), 860);
+        }
+      }
+      pulse();
+    }, delay);
+  }
+  pulse();
 }
 
 startMobileLiteApp();
