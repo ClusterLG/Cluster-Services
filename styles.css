@@ -2746,7 +2746,10 @@ body.is-mobile-lite {
 .ml-tile-btn.has-skin {
   padding: 0 !important;
   gap: 0 !important;
+  width: 70% !important;
   min-height: 0 !important;
+  justify-self: center !important;
+  margin: 0 auto !important;
   aspect-ratio: 1 / 0.98;
   border-radius: 12px !important;
   clip-path: none !important;
