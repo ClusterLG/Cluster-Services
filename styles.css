@@ -1939,3 +1939,90 @@ body {
     font-size: 0.68rem;
   }
 }
+
+/* ==========================================================================
+   EFECTO TARJETA MADRE / PCB — PISTAS DE CIRCUITO Y PULSOS ALEATORIOS
+   ========================================================================== */
+
+.detail-panel,
+.subcard-detail-panel {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2300f0ff' stroke-opacity='0.11' stroke-width='1.1'%3E%3Cpath d='M0 32h46l16 16h54l18-18h86'/%3E%3Cpath d='M0 112h68l14-14h42l20 20h76'/%3E%3Cpath d='M0 184h38l22-22h64l16 16h80'/%3E%3Cpath d='M48 0v48l16 16v58'/%3E%3Cpath d='M164 0v54l-22 22v68l18 18v58'/%3E%3Ccircle cx='46' cy='32' r='3' fill='%2300f0ff' fill-opacity='0.22'/%3E%3Ccircle cx='116' cy='48' r='2.5' fill='%2300f0ff' fill-opacity='0.22'/%3E%3Ccircle cx='82' cy='98' r='3' fill='%2300f0ff' fill-opacity='0.22'/%3E%3Ccircle cx='142' cy='76' r='2.5' fill='%2300f0ff' fill-opacity='0.22'/%3E%3Ccircle cx='160' cy='162' r='3' fill='%2300f0ff' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--station-accent) 13%, rgba(5, 10, 22, 0.48)) 0%,
+      rgba(5, 10, 22, 0.42) 58%,
+      color-mix(in srgb, var(--station-accent) 9%, rgba(6, 12, 26, 0.5)) 100%
+    );
+  background-size: 220px 220px, cover;
+}
+
+/* Conectores / pines sutiles que simulan que cada módulo está soldado a la tarjeta madre */
+.task-item::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9px;
+  pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--task-color, var(--station-accent)) 22%, transparent);
+  opacity: 0.65;
+  z-index: 0;
+}
+
+/* Pulso eléctrico aleatorio cuando una tarjeta o botón absorbe energía */
+.is-energized {
+  animation: pcbEnergySurge 0.78s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes pcbEnergySurge {
+  0% {
+    filter: brightness(1);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--task-color, var(--station-accent)) 20%, transparent);
+  }
+  28% {
+    filter: brightness(1.36);
+    border-color: #ffffff;
+    box-shadow:
+      0 0 26px color-mix(in srgb, var(--task-color, var(--station-accent)) 78%, #ffffff),
+      inset 0 0 20px color-mix(in srgb, var(--task-color, var(--station-accent)) 45%, #ffffff);
+  }
+  65% {
+    filter: brightness(1.16);
+    box-shadow:
+      0 0 18px color-mix(in srgb, var(--task-color, var(--station-accent)) 48%, transparent),
+      inset 0 0 12px color-mix(in srgb, var(--task-color, var(--station-accent)) 28%, transparent);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.task-item.is-energized .task-icon {
+  box-shadow:
+    0 0 28px #ffffff,
+    0 0 38px var(--task-color, var(--station-accent)),
+    inset 0 0 16px rgba(255, 255, 255, 0.45);
+  border-color: #ffffff;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Nodos LED microscópicos en la estructura de la tarjeta madre */
+.pcb-pulse-node {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--station-accent);
+  box-shadow: 0 0 8px var(--station-accent);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.pcb-pulse-node.is-lit {
+  opacity: 1;
+  transform: scale(1.7);
+  background: #ffffff;
+  box-shadow: 0 0 14px #ffffff, 0 0 22px var(--station-accent);
+}
