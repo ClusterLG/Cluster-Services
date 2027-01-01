@@ -2504,3 +2504,187 @@ body.is-mobile-lite {
   48% { left: 105%; opacity: 0.85; }
   60%, 100% { left: 105%; opacity: 0; }
 }
+
+/* ==========================================================================
+   ACABADO FIEL A LA PLANTILLA Mejorar_estilo_visual_de_ventana_12478ed4
+   Glassmorphism cian profundo, doble marco biselado, anillos HUD y circuitos
+   ========================================================================== */
+
+#detail-panel,
+#subcard-detail-panel {
+  border-radius: 18px !important;
+  clip-path: none !important;
+  border: 1.5px solid color-mix(in srgb, var(--station-accent, #00f0ff) 72%, rgba(255, 255, 255, 0.25)) !important;
+  background-color: rgba(7, 26, 40, 0.62) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%234defff' stroke-opacity='0.18' stroke-width='1.2'%3E%3Cpath d='M0 28h56l18 18h64l22-22h100'/%3E%3Cpath d='M0 104h40l20-20h54l16 16h130'/%3E%3Cpath d='M0 192h68l22-22h70l20 20h80'/%3E%3Cpath d='M42 0v54l18 18v70'/%3E%3Cpath d='M196 0v62l-24 24v78l18 18v78'/%3E%3Ccircle cx='56' cy='28' r='3.5' fill='%234defff' fill-opacity='0.35'/%3E%3Ccircle cx='138' cy='46' r='3' fill='%234defff' fill-opacity='0.35'/%3E%3Ccircle cx='90' cy='170' r='3.5' fill='%234defff' fill-opacity='0.35'/%3E%3Ccircle cx='172' cy='86' r='3' fill='%234defff' fill-opacity='0.35'/%3E%3Ccircle cx='190' cy='182' r='3.5' fill='%234defff' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--station-accent, #00f0ff) 32%, transparent), transparent 52%),
+    linear-gradient(170deg, rgba(11, 40, 58, 0.72) 0%, rgba(5, 16, 28, 0.78) 65%, rgba(8, 30, 44, 0.74) 100%) !important;
+  background-size: 260px 260px, 100% 100%, 100% 100% !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.68),
+    0 0 36px color-mix(in srgb, var(--station-accent, #00f0ff) 28%, transparent),
+    inset 0 1px 0 rgba(190, 248, 255, 0.45),
+    inset 0 0 28px color-mix(in srgb, var(--station-accent, #00f0ff) 16%, transparent) !important;
+}
+
+/* Placa superior biselada del código (CLU-TEC-01) */
+#detail-panel .panel-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #b7fbff;
+  border-radius: 7px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  border: 1.5px solid color-mix(in srgb, var(--station-accent, #00f0ff) 85%, #ffffff);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--station-accent, #00f0ff) 32%, #0a2636), rgba(6, 20, 32, 0.92));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--station-accent, #00f0ff) 45%, transparent);
+}
+
+#detail-panel .panel-header h2 {
+  font-size: 1.55rem !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #bdf9ff !important;
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--station-accent, #00f0ff) 62%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Botón cerrar circular de doble anillo estilo radar */
+#btn-close-panel,
+#btn-close-subcard {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid color-mix(in srgb, var(--station-accent, #00f0ff) 82%, #ffffff) !important;
+  background: radial-gradient(circle, color-mix(in srgb, var(--station-accent, #00f0ff) 24%, #092030), rgba(5, 16, 28, 0.92)) !important;
+  color: #d6fbff !important;
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--station-accent, #00f0ff) 42%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--station-accent, #00f0ff) 16%, transparent) !important;
+}
+
+/* Caja INFORMACIÓN con malla tecnológica y corchetes en esquinas */
+#detail-panel .description-card {
+  padding: 13px 15px !important;
+  border-radius: 10px !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  border: 1.5px solid color-mix(in srgb, var(--station-accent, #00f0ff) 68%, rgba(255, 255, 255, 0.2)) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Cg stroke='%234defff' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M95 18l38 22-18 44-42-14zM133 40l36-18-12 52-42 10z' fill='none'/%3E%3Ccircle cx='95' cy='18' r='2.5' fill='%234defff' fill-opacity='0.45'/%3E%3Ccircle cx='133' cy='40' r='2.5' fill='%234defff' fill-opacity='0.45'/%3E%3Ccircle cx='115' cy='84' r='2.5' fill='%234defff' fill-opacity='0.45'/%3E%3Ccircle cx='169' cy='22' r='2' fill='%234defff' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(110deg, rgba(8, 28, 42, 0.78) 0%, color-mix(in srgb, var(--station-accent, #00f0ff) 22%, rgba(8, 28, 42, 0.65)) 100%) !important;
+  background-repeat: no-repeat !important;
+  background-position: right center, center !important;
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--station-accent, #00f0ff) 18%, transparent) !important;
+}
+
+/* Botones de servicios: FORZAR diseño cuadrado 2x2 centrado igual a la plantilla */
+#detail-panel .tasks-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+#detail-panel .task-item,
+#detail-panel .task-item.has-icon {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 152px !important;
+  padding: 18px 12px 15px !important;
+  gap: 12px !important;
+  border-radius: 14px !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px) !important;
+  border: 2px solid color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 78%, rgba(255, 255, 255, 0.2)) !important;
+  background: radial-gradient(
+    circle at 50% 38%,
+    color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 34%, rgba(10, 38, 56, 0.82)) 0%,
+    rgba(6, 20, 34, 0.88) 76%
+  ) !important;
+  box-shadow:
+    inset 0 0 26px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 28%, transparent),
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 18px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 24%, transparent) !important;
+}
+
+#detail-panel .task-item::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 6px !important;
+  border: 1px solid color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 45%, transparent) !important;
+  border-radius: 10px !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  opacity: 0.9 !important;
+  pointer-events: none !important;
+}
+
+/* Anillo HUD grande con arco segmentado giratorio alrededor del ícono */
+#detail-panel .task-item .task-icon {
+  position: relative !important;
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 50% !important;
+  color: #bdf9ff !important;
+  border: 2px solid color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 90%, #ffffff) !important;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 34%, rgba(6, 22, 36, 0.9)),
+    rgba(6, 18, 30, 0.5)
+  ) !important;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 62%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 38%, transparent) !important;
+}
+
+#detail-panel .task-item .task-icon::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 72%, #ffffff);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: hudRingSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes hudRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#detail-panel .task-item .task-icon svg {
+  width: 32px !important;
+  height: 32px !important;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 95%, #ffffff)) !important;
+}
+
+#detail-panel .task-item .task-body {
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+#detail-panel .task-item .task-title {
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  color: #f4fdff !important;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 50%, transparent), 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
+
+#detail-panel .task-item:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 32px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 75%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 38%, transparent) !important;
+}
