@@ -5463,13 +5463,100 @@ function applySubcardStyle(li, ownerId, itemTitle) {
     });
 }
 
+  const subcardPanel = document.getElementById('subcard-detail-panel');
+  const btnCloseSubcard = document.getElementById('btn-close-subcard');
+
+  function closeSubcardPanel() {
+    if (!subcardPanel) return;
+    subcardPanel.classList.remove('is-open');
+    subcardPanel.setAttribute('aria-hidden', 'true');
+    listEl.querySelectorAll('.task-item').forEach((el) => el.classList.remove('is-selected'));
+  }
+
+  if (btnCloseSubcard && !btnCloseSubcard.dataset.bound) {
+    btnCloseSubcard.dataset.bound = '1';
+    btnCloseSubcard.addEventListener('click', closeSubcardPanel);
+  }
+  closeSubcardPanel();
+
+  function openSubcardPanel(item, style, ownerAsp, iconMarkup) {
+    if (!subcardPanel) return;
+    const tagEl = document.getElementById('subcard-tag');
+    const titleEl = document.getElementById('subcard-title');
+    const descEl = document.getElementById('subcard-description');
+    const imgEl = document.getElementById('subcard-image');
+    const placeholderEl = document.getElementById('subcard-placeholder');
+    const placeholderIconEl = document.getElementById('subcard-placeholder-icon');
+    const subActionsEl = document.getElementById('subcard-actions');
+
+    if (tagEl) tagEl.textContent = item.tag || ownerAsp.categoria || 'Servicio';
+    if (titleEl) titleEl.textContent = item.titulo || '';
+    if (descEl) descEl.textContent = (style && style.descripcion) || item.detalle || ownerAsp.descripcion || '';
+
+    // Imagen referencial desde item.imagen o estilo.json (fondoImagen)
+    const slug = slugifySubcard(item.titulo);
+    const folderPath = `./actividades/${ownerAsp.id}/subtarjetas/${slug}`;
+    let refImg = item.imagen || (style && style.fondoImagen) || '';
+    if (refImg && !/^https?:\/\//i.test(refImg) && !refImg.startsWith('./')) {
+      refImg = `${folderPath}/${refImg}`;
+    }
+
+    if (imgEl && placeholderEl) {
+      if (refImg) {
+        imgEl.src = refImg;
+        imgEl.alt = item.titulo || 'Imagen referencial';
+        imgEl.style.opacity = String(
+          style && typeof style.fondoOpacidad === 'number'
+            ? Math.max(0.25, Math.min(1, style.fondoOpacidad))
+            : 1
+        );
+        imgEl.hidden = false;
+        placeholderEl.hidden = true;
+      } else {
+        imgEl.hidden = true;
+        imgEl.src = '';
+        placeholderEl.hidden = false;
+        if (placeholderIconEl) {
+          placeholderIconEl.innerHTML = iconMarkup || '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+        }
+      }
+    }
+
+    if (subActionsEl) {
+      subActionsEl.innerHTML = '';
+      const acciones = Array.isArray(ownerAsp.acciones) ? ownerAsp.acciones : [];
+      if (acciones.length > 0 && acciones[0].url) {
+        const firstAct = acciones[0];
+        const a = document.createElement('a');
+        a.className = 'panel-action-btn';
+        a.href = firstAct.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.setProperty('--btn-accent', firstAct.tipo === 'whatsapp' ? '#25d366' : ownerAsp.color);
+        a.innerHTML = `<span class="panel-action-left"><span>${firstAct.etiqueta}</span></span><span class="panel-action-badge">${firstAct.badge || 'Abrir ↗'}</span>`;
+        subActionsEl.appendChild(a);
+        subActionsEl.hidden = false;
+      } else {
+        subActionsEl.hidden = true;
+      }
+    }
+
+    subcardPanel.classList.add('is-open');
+    subcardPanel.setAttribute('aria-hidden', 'false');
+  }
+
   asp.items.forEach((item) => {
     const li = document.createElement('li');
     li.className = item.icono ? 'task-item has-icon' : 'task-item';
     li.style.setProperty('--task-color', asp.color);
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
 
-    const iconHtml = item.icono && itemIcons[item.icono]
-      ? `<span class="task-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${itemIcons[item.icono]}</svg></span>`
+    const iconSvgOnly = item.icono && itemIcons[item.icono]
+      ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${itemIcons[item.icono]}</svg>`
+      : '';
+    const iconHtml = iconSvgOnly
+      ? `<span class="task-icon" aria-hidden="true">${iconSvgOnly}</span>`
       : '';
     const thumbHtml = item.imagen
       ? `<img class="task-thumb" src="${item.imagen}" alt="${item.titulo}" loading="lazy" />`
@@ -5490,6 +5577,23 @@ function applySubcardStyle(li, ownerId, itemTitle) {
         ${tagHtml}
       </div>
     `;
+
+    const handleSelect = () => {
+      listEl.querySelectorAll('.task-item').forEach((el) => el.classList.remove('is-selected'));
+      li.classList.add('is-selected');
+      const key = `${asp.id}/${slugifySubcard(item.titulo)}`;
+      const cachedStyle = subcardStyleCache.get(key) || null;
+      openSubcardPanel(item, cachedStyle, asp, iconSvgOnly);
+    };
+
+    li.addEventListener('click', handleSelect);
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleSelect();
+      }
+    });
+
     listEl.appendChild(li);
     applySubcardStyle(li, asp.id, item.titulo);
   });
@@ -5641,6 +5745,11 @@ function closeDetailPanel() {
   droneFocus = null;
   droneCamActive = false;
   if (droneRig) droneRig.rig.visible = true;
+  const subcardPanel = document.getElementById('subcard-detail-panel');
+  if (subcardPanel) {
+    subcardPanel.classList.remove('is-open');
+    subcardPanel.setAttribute('aria-hidden', 'true');
+  }
   returnAvatarHome();
   const floatingActionsEl = document.getElementById('floating-actions');
   if (floatingActionsEl) {
