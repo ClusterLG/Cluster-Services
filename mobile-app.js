@@ -214,6 +214,39 @@ export async function startMobileLiteApp() {
   document.getElementById('ml-back-home').addEventListener('click', () => showScreen(screenHome));
   document.getElementById('ml-back-activity').addEventListener('click', () => showScreen(screenActivity));
 
+  // Botón superior para cambiar a versión PC (3D) con advertencia en teléfonos
+  const btnSwitchPc = document.getElementById('btn-switch-pc');
+  const warnModal = document.getElementById('pc-warning-modal');
+  const btnWarnCancel = document.getElementById('btn-pc-warn-cancel');
+  const btnWarnAccept = document.getElementById('btn-pc-warn-accept');
+
+  if (btnSwitchPc) {
+    btnSwitchPc.addEventListener('click', () => {
+      const isPhone =
+        window.matchMedia('(max-width: 780px)').matches ||
+        /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isPhone && warnModal) {
+        warnModal.hidden = false;
+      } else {
+        localStorage.setItem('cluster-view-mode', 'pc');
+        window.location.reload();
+      }
+    });
+  }
+
+  if (btnWarnCancel && warnModal) {
+    btnWarnCancel.addEventListener('click', () => {
+      warnModal.hidden = true;
+    });
+  }
+
+  if (btnWarnAccept) {
+    btnWarnAccept.addEventListener('click', () => {
+      localStorage.setItem('cluster-view-mode', 'pc');
+      window.location.reload();
+    });
+  }
+
   root.hidden = false;
   showScreen(screenHome);
   if (loaderEl) loaderEl.classList.add('is-hidden');

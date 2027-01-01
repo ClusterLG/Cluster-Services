@@ -49,8 +49,11 @@
       </div>
     </header>
 
-    <!-- Botón flotante de Vista general (esquina superior derecha) -->
+    <!-- Botón flotante de cambio de modo + Vista general (esquina superior derecha) -->
     <div class="topbar-actions">
+      <button id="btn-switch-tlf" class="btn-glass btn-mode-toggle" type="button" title="Cambiar a versión ligera para teléfono">
+        <span>Modo TLF</span>
+      </button>
       <button id="btn-reset-camera" class="btn-glass" type="button" title="Volver a la vista general (Esc)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -259,6 +262,10 @@
 
   <!-- Vista móvil ligera SIN 3D (logo + actividades + detalle de producto/servicio) -->
   <main id="mobile-lite-view" class="mobile-lite-view" aria-label="CLÚSTER móvil" hidden>
+    <div class="ml-mode-bar">
+      <span class="ml-mode-chip">Versión TLF</span>
+      <button id="btn-switch-pc" class="btn-glass btn-mode-toggle" type="button">Ver versión PC (3D)</button>
+    </div>
     <div id="ml-screen-home" class="ml-screen">
       <header class="ml-hero">
         <img src="./Cluster/logo-cluster.png" alt="Logo CLÚSTER" class="ml-logo" />
@@ -340,6 +347,19 @@
     </div>
   </main>
 
+  <!-- Modal de advertencia al cambiar a versión PC (3D) desde un teléfono -->
+  <div id="pc-warning-modal" class="pc-warning-backdrop" role="dialog" aria-modal="true" aria-labelledby="pc-warn-title" hidden>
+    <div class="pc-warning-card glass-panel">
+      <div class="pc-warning-icon" aria-hidden="true">⚠</div>
+      <h3 id="pc-warn-title">Advertencia de rendimiento</h3>
+      <p>Se requiere un buen dispositivo móvil para desplegar la interfaz 3D sin ralentizaciones.</p>
+      <div class="pc-warning-actions">
+        <button id="btn-pc-warn-cancel" class="btn-glass" type="button">Cancelar</button>
+        <button id="btn-pc-warn-accept" class="btn-glass btn-warn-accept" type="button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Aviso de error -->
   <div id="error-banner" class="error-banner glass-panel" hidden>
     <strong>No se pudo cargar <code>datos.json</code>.</strong>
@@ -347,8 +367,22 @@
   </div>
 
   <script type="module">
-    const isMobile = window.matchMedia('(max-width: 780px)').matches;
-    if (isMobile) {
+    const savedMode = localStorage.getItem('cluster-view-mode');
+    const isSmallScreen = window.matchMedia('(max-width: 780px)').matches;
+    const mode = savedMode === 'pc' || savedMode === 'tlf'
+      ? savedMode
+      : (isSmallScreen ? 'tlf' : 'pc');
+
+    // Botón para volver de PC (3D) a TLF (ligera)
+    const btnToTlf = document.getElementById('btn-switch-tlf');
+    if (btnToTlf) {
+      btnToTlf.addEventListener('click', () => {
+        localStorage.setItem('cluster-view-mode', 'tlf');
+        window.location.reload();
+      });
+    }
+
+    if (mode === 'tlf') {
       import('./mobile-app.js');
     } else {
       import('./app.js');
