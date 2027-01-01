@@ -5303,58 +5303,7 @@ function renderDetailPanel(asp) {
 
   if (actionsEl) {
     actionsEl.innerHTML = '';
-    const acciones = Array.isArray(asp.acciones) ? asp.acciones : [];
-    if (acciones.length > 0) {
-      acciones.forEach((act) => {
-        const accentMap = {
-          whatsapp: '#25d366',
-          youtube: '#ff453a',
-          tiktok: '#00f0ff',
-          externo: '#ff4d6d',
-          pendiente: asp.color
-        };
-        const iconMap = {
-          whatsapp: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
-          youtube: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10 9.5 15.5 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/></svg>`,
-          tiktok: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
-          externo: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
-          pendiente: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`
-        };
-
-        const btnAccent = accentMap[act.tipo] || asp.color;
-        const iconSvg = iconMap[act.tipo] || iconMap.pendiente;
-        const badgeHtml = act.badge
-          ? `<span class="panel-action-badge">${act.badge}</span>`
-          : act.url
-            ? `<span class="panel-action-badge">Abrir ↗</span>`
-            : '';
-
-        const showPendingFeedback = (msg) => {
-          if (feedbackEl) {
-            feedbackEl.textContent = msg;
-            feedbackEl.hidden = false;
-          }
-          if (floatingActionsEl && !floatingActionsEl.hidden) {
-            let note = floatingActionsEl.querySelector('.floating-feedback');
-            if (!note) {
-              note = document.createElement('div');
-              note.className = 'floating-feedback';
-              floatingActionsEl.appendChild(note);
-            }
-            note.textContent = msg;
-          }
-        };
-
-        actionsEl.appendChild(buildActionElement(act, btnAccent, iconSvg, badgeHtml, showPendingFeedback));
-        if (floatingActionsEl) {
-          floatingActionsEl.appendChild(buildActionElement(act, btnAccent, iconSvg, badgeHtml, showPendingFeedback));
-        }
-      });
-      actionsEl.hidden = false;
-      if (floatingActionsEl) floatingActionsEl.hidden = false;
-    } else {
-      actionsEl.hidden = true;
-    }
+    actionsEl.hidden = true;
   }
 
   const metricCardEl = document.querySelector('.metric-card');
