@@ -22,10 +22,7 @@ const MOBILE_ACTIVITIES = [
   { id: 'recuperacion-data', label: 'Recuperación de Data', color: '#00f5c4', svg: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
   { id: 'investigaciones-trabajos', label: 'Investigaciones y Trabajos', color: '#c77dff', svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
   { id: 'geolocalizacion', label: 'Geolocalización', color: '#ff9f1c', svg: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>' },
-  { id: 'archivo-investigacion', label: 'Archivo de Investigación', color: '#e9c46a', svg: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>' },
-  { id: 'asistencia-compras', label: 'Asistencia de Compras', color: '#00f0ff', svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>' },
-  { id: 'senderismo', label: 'Rutas Turísticas', color: '#2a9d8f', svg: '<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>' },
-  { id: 'monitor-sismico', label: 'Monitor Sísmico', color: '#ff4d6d', svg: '<polyline points="2 12 6 12 9 4 13 20 16 10 18 12 22 12"/>' }
+  { id: 'senderismo', label: 'Rutas Turísticas', color: '#2a9d8f', svg: '<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>' }
 ];
 
 function slugify(text) {
