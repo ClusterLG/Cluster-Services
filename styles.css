@@ -2386,3 +2386,9 @@ body.is-mobile-lite {
   background: #ffffff;
   box-shadow: 0 0 14px #ffffff, 0 0 22px var(--station-accent);
 }
+
+/* Los botones de acción ahora solo aparecen al seleccionar el producto o servicio */
+#panel-actions,
+#ml-act-actions {
+  display: none !important;
+}

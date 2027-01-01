@@ -111,10 +111,10 @@ export async function startMobileLiteApp() {
     document.getElementById('ml-act-desc').textContent = data.descripcion || '';
 
     const actActions = document.getElementById('ml-act-actions');
-    actActions.innerHTML = '';
-    (data.acciones || []).forEach((act) => {
-      actActions.appendChild(buildActionButton(act, data.color || entry.color));
-    });
+    if (actActions) {
+      actActions.innerHTML = '';
+      actActions.hidden = true;
+    }
 
     const items = Array.isArray(data.items) ? data.items : [];
     document.getElementById('ml-items-count').textContent = String(items.length);
@@ -183,10 +183,9 @@ export async function startMobileLiteApp() {
 
     const srvActions = document.getElementById('ml-srv-actions');
     srvActions.innerHTML = '';
-    const firstAction = (data.acciones || []).find((a) => a.url);
-    if (firstAction) {
-      srvActions.appendChild(buildActionButton(firstAction, data.color));
-    }
+    (data.acciones || []).forEach((act) => {
+      srvActions.appendChild(buildActionButton(act, data.color));
+    });
 
     showScreen(screenService);
   }

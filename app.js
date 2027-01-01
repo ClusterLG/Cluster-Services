@@ -5525,16 +5525,31 @@ function applySubcardStyle(li, ownerId, itemTitle) {
     if (subActionsEl) {
       subActionsEl.innerHTML = '';
       const acciones = Array.isArray(ownerAsp.acciones) ? ownerAsp.acciones : [];
-      if (acciones.length > 0 && acciones[0].url) {
-        const firstAct = acciones[0];
-        const a = document.createElement('a');
-        a.className = 'panel-action-btn';
-        a.href = firstAct.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.style.setProperty('--btn-accent', firstAct.tipo === 'whatsapp' ? '#25d366' : ownerAsp.color);
-        a.innerHTML = `<span class="panel-action-left"><span>${firstAct.etiqueta}</span></span><span class="panel-action-badge">${firstAct.badge || 'Abrir ↗'}</span>`;
-        subActionsEl.appendChild(a);
+      if (acciones.length > 0) {
+        acciones.forEach((act) => {
+          const btnAccent =
+            act.tipo === 'whatsapp'
+              ? '#25d366'
+              : act.tipo === 'youtube'
+                ? '#ff453a'
+                : act.tipo === 'tiktok'
+                  ? '#00f0ff'
+                  : act.tipo === 'externo'
+                    ? '#ff4d6d'
+                    : ownerAsp.color;
+          const el = document.createElement(act.url ? 'a' : 'button');
+          el.className = 'panel-action-btn';
+          if (act.url) {
+            el.href = act.url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+          } else {
+            el.type = 'button';
+          }
+          el.style.setProperty('--btn-accent', btnAccent);
+          el.innerHTML = `<span class="panel-action-left"><span>${act.etiqueta}</span></span><span class="panel-action-badge">${act.badge || (act.url ? 'Abrir ↗' : 'Info')}</span>`;
+          subActionsEl.appendChild(el);
+        });
         subActionsEl.hidden = false;
       } else {
         subActionsEl.hidden = true;
