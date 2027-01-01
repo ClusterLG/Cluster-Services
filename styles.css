@@ -434,25 +434,25 @@ body {
   opacity: 0.85;
 }
 
-/* Panel superior — Menú de acción translúcido estilo videojuego */
+/* Panel de actividad activa — Zona roja izquierda (junto a ACTIVIDADES), dejando la derecha libre para el dron */
 .detail-panel {
   position: absolute;
   top: 86px;
   left: 264px;
-  right: 16px;
+  right: auto;
   bottom: auto;
-  width: auto;
-  max-width: 960px;
-  max-height: calc(100vh - 168px);
-  margin: 0 auto;
-  padding: 14px 18px 16px;
+  width: clamp(360px, calc((100vw - 296px) * 0.46), 540px);
+  max-width: calc(100vw - 296px);
+  max-height: calc(100vh - 152px);
+  margin: 0;
+  padding: 14px 16px 16px;
   border-radius: 14px;
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--station-accent) 12%, rgba(5, 10, 22, 0.44)) 0%,
-    rgba(5, 10, 22, 0.38) 58%,
-    color-mix(in srgb, var(--station-accent) 8%, rgba(6, 12, 26, 0.46)) 100%
+    color-mix(in srgb, var(--station-accent) 12%, rgba(5, 10, 22, 0.46)) 0%,
+    rgba(5, 10, 22, 0.4) 58%,
+    color-mix(in srgb, var(--station-accent) 8%, rgba(6, 12, 26, 0.48)) 100%
   );
   backdrop-filter: blur(8px) saturate(135%);
   -webkit-backdrop-filter: blur(8px) saturate(135%);
@@ -462,28 +462,29 @@ body {
     0 0 32px color-mix(in srgb, var(--station-accent) 22%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) auto;
+  grid-template-columns: 1fr;
   grid-template-areas:
-    "header header"
-    "status status"
-    "desc actions"
-    "feedback feedback"
-    "metric metric"
-    "tasks tasks";
-  align-items: center;
-  gap: 8px 16px;
+    "header"
+    "status"
+    "desc"
+    "actions"
+    "feedback"
+    "metric"
+    "tasks";
+  align-items: start;
+  gap: 9px;
   overflow-x: hidden;
   overflow-y: auto;
   z-index: 30;
-  transform: translateY(-28px) scale(0.96);
+  transform: translateX(-24px) scale(0.97);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.18, 1.18, 0.3, 1), opacity 0.22s ease, visibility 0.22s ease;
+  transition: transform 0.3s cubic-bezier(0.18, 1.15, 0.3, 1), opacity 0.22s ease, visibility 0.22s ease;
 }
 
 .detail-panel.is-open {
-  transform: translateY(0) scale(1);
+  transform: translateX(0) scale(1);
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -538,7 +539,7 @@ body {
 .detail-panel .panel-header { grid-area: header; align-items: center; }
 .detail-panel .panel-status-row { grid-area: status; justify-content: flex-start; gap: 12px; }
 .detail-panel .description-card { grid-area: desc; padding: 9px 12px; }
-.detail-panel .panel-actions { grid-area: actions; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.detail-panel .panel-actions { grid-area: actions; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
 .detail-panel .panel-action-feedback { grid-area: feedback; }
 .detail-panel .metric-card { grid-area: metric; padding: 9px 12px; }
 .detail-panel .tasks-section { grid-area: tasks; gap: 8px; }
@@ -918,8 +919,8 @@ body {
 .tasks-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
 }
 
 .task-item {
