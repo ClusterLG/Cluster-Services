@@ -5509,15 +5509,57 @@ function applySubcardStyle(li, ownerId, itemTitle) {
     subcardPanel.setAttribute('aria-hidden', 'false');
   }
 
+const SKIN_FOLDER_MAP = {
+  tecnologico: 'soporte-tecnico',
+  soporte: 'recuperacion-data',
+  educativo: 'investigaciones-trabajos',
+  turistico: 'geolocalizacion'
+};
+
+const AVAILABLE_SKINS = new Set([
+  'soporte-tecnico/reparacion-de-equipos',
+  'soporte-tecnico/verificacion-de-redes',
+  'soporte-tecnico/programas-personalizados',
+  'soporte-tecnico/automatizaciones',
+  'recuperacion-data/rescate-de-archivos-criticos',
+  'recuperacion-data/manejo-sin-riesgos',
+  'investigaciones-trabajos/presentaciones-personalizadas-para-ponencias',
+  'investigaciones-trabajos/trabajos-de-investigacion',
+  'geolocalizacion/presencia-en-el-mapa',
+  'geolocalizacion/catalogo-alcance-organico',
+  'geolocalizacion/impacto-visual',
+  'archivo-investigacion/libros',
+  'archivo-investigacion/documentales',
+  'archivo-investigacion/videos',
+  'asistencia-compras/seleccion-y-compatibilidad',
+  'asistencia-compras/donde-comprar-con-seguridad',
+  'senderismo/rios-y-montanas-de-la-guaira',
+  'monitor-sismico/mapa-de-epicentros-en-vivo',
+  'monitor-sismico/magnitud-y-profundidad',
+  'monitor-sismico/lectura-de-ondas-en-tiempo-real'
+]);
+
+function getButtonSkinUrl(ownerId, itemTitle) {
+  const folder = SKIN_FOLDER_MAP[ownerId] || ownerId;
+  const slug = slugifySubcard(itemTitle);
+  const key = `${folder}/${slug}`;
+  return AVAILABLE_SKINS.has(key) ? `./skin/${key}.png` : null;
+}
+
   asp.items.forEach((item) => {
     const li = document.createElement('li');
-    li.className = item.icono ? 'task-item has-icon' : 'task-item';
+    const skinUrl = getButtonSkinUrl(asp.id, item.titulo);
+    li.className = `${item.icono ? 'task-item has-icon' : 'task-item'}${skinUrl ? ' has-skin' : ''}`;
     li.style.setProperty('--task-color', asp.color);
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
+    li.setAttribute('aria-label', item.titulo || 'Servicio');
 
     const iconSvgOnly = item.icono && itemIcons[item.icono]
       ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${itemIcons[item.icono]}</svg>`
+      : '';
+    const skinHtml = skinUrl
+      ? `<img class="btn-skin-img" src="${skinUrl}" alt="${item.titulo || 'Servicio'}" loading="lazy" />`
       : '';
     const iconHtml = iconSvgOnly
       ? `<span class="task-icon" aria-hidden="true">${iconSvgOnly}</span>`
@@ -5533,6 +5575,7 @@ function applySubcardStyle(li, ownerId, itemTitle) {
       : '';
 
     li.innerHTML = `
+      ${skinHtml}
       ${iconHtml}
       <div class="task-body">
         ${thumbHtml}
