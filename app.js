@@ -5546,7 +5546,15 @@ function getButtonSkinUrl(ownerId, itemTitle) {
   return AVAILABLE_SKINS.has(key) ? `./skin/${key}.png` : null;
 }
 
-  asp.items.forEach((item) => {
+  const safeItems = Array.isArray(asp.items) ? asp.items : [];
+  if (safeItems.length === 0) {
+    const emptyLi = document.createElement('li');
+    emptyLi.className = 'task-coming-soon';
+    emptyLi.textContent = 'Próximamente';
+    listEl.appendChild(emptyLi);
+  }
+
+  safeItems.forEach((item) => {
     const li = document.createElement('li');
     const skinUrl = getButtonSkinUrl(asp.id, item.titulo);
     li.className = `${item.icono ? 'task-item has-icon' : 'task-item'}${skinUrl ? ' has-skin' : ''}`;
