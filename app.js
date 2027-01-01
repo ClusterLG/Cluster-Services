@@ -5701,35 +5701,44 @@ function selectAspect(aspectId) {
   const rightVec = new THREE.Vector3(1, 0, 0).applyQuaternion(screenWorldQuat).normalize();
   const focusTarget = screenWorldPos.clone().add(rightVec.multiplyScalar(0.55));
 
-  // Posicionar al dron frente a la pantalla y activar cámara FPV del dron
+  // Posicionar al dron frente a la pantalla y encuadrar el monitor en la ZONA VERDE (derecha)
+  const isMobile = window.innerWidth <= 780;
+  const targetZoom = isMobile ? 1.85 : 2.35;
+  const currentAspect = window.innerWidth / window.innerHeight;
+  const visibleWorldWidth = (FRUSTUM_SIZE * currentAspect) / targetZoom;
+
   const fpvDir = forwardNormal.clone();
   const fpvAnchor = screenWorldPos
     .clone()
     .add(fpvDir.clone().multiplyScalar(5.8))
-    .add(new THREE.Vector3(0, 0.85, 0));
-  const fpvLookTarget = screenWorldPos.clone().add(new THREE.Vector3(0, 0.35, 0));
-  const fpvRight = new THREE.Vector3().crossVectors(
-    new THREE.Vector3(0, 1, 0),
-    fpvLookTarget.clone().sub(fpvAnchor).normalize()
-  ).normalize();
+    .add(new THREE.Vector3(0, 0.78, 0));
+
+  const baseTarget = screenWorldPos.clone().add(new THREE.Vector3(0, 0.12, 0));
+  const viewForward = baseTarget.clone().sub(fpvAnchor).normalize();
+  // Derecha real de pantalla: cross(viewForward, UP)
+  const camRight = new THREE.Vector3().crossVectors(viewForward, new THREE.Vector3(0, 1, 0)).normalize();
+
+  // Desplazar el target hacia la izquierda (-camRight) para que el monitor quede centrado en la zona verde derecha
+  const desktopShift = -visibleWorldWidth * 0.27;
+  const fpvLookTarget = isMobile
+    ? baseTarget.clone().add(new THREE.Vector3(0, -1.05, 0))
+    : baseTarget.clone().addScaledVector(camRight, desktopShift);
+
+  const fpvAnchorShifted = isMobile
+    ? fpvAnchor
+    : fpvAnchor.clone().addScaledVector(camRight, desktopShift);
 
   droneFocus = {
-    anchorPos: fpvAnchor,
+    anchorPos: fpvAnchorShifted,
     lookTarget: fpvLookTarget,
-    rightVec: fpvRight,
+    rightVec: camRight,
     phaseOffset: 0
   };
   droneCamActive = true;
   if (droneRig) droneRig.rig.visible = true;
 
   // Giro rápido / brusco (0.36s con curva easeOutExpo) hacia la cámara en primera persona del dron
-  if (window.innerWidth <= 780) {
-    const mobileScreenTarget = fpvLookTarget.clone().add(new THREE.Vector3(0, -1.05, 0));
-    droneFocus.lookTarget = mobileScreenTarget;
-    startCameraTween(fpvAnchor, mobileScreenTarget, 1.85, 0.36, true);
-  } else {
-    startCameraTween(fpvAnchor, fpvLookTarget, 2.55, 0.36, true);
-  }
+  startCameraTween(fpvAnchorShifted, fpvLookTarget, targetZoom, 0.36, true);
 }
 
 function selectActivity(activityId) {
@@ -5742,37 +5751,43 @@ function selectActivity(activityId) {
   renderDetailPanel(entry.data);
   updateActivePill();
 
-  // Calcular posición en el aire del dron enfocando la actividad
+  // Posicionar al dron frente a la actividad y encuadrarla en la ZONA VERDE (derecha)
   const isMobile = window.innerWidth <= 780;
+  const targetZoom = isMobile ? entry.focusZoom * 0.92 : Math.max(entry.focusZoom * 1.05, 2.25);
+  const currentAspect = window.innerWidth / window.innerHeight;
+  const visibleWorldWidth = (FRUSTUM_SIZE * currentAspect) / targetZoom;
+
   const viewDir = entry.focusPos.clone().sub(entry.focusTarget);
   const viewDist = Math.max(2.6, viewDir.length());
   const dirNorm = viewDir.normalize();
-  const fpvAnchor = entry.focusTarget.clone().add(dirNorm.multiplyScalar(viewDist * 0.88));
-  fpvAnchor.y = Math.max(1.85, fpvAnchor.y);
+  const baseAnchor = entry.focusTarget.clone().add(dirNorm.multiplyScalar(viewDist * 0.92));
+  baseAnchor.y = Math.max(1.85, baseAnchor.y);
 
+  const baseTarget = entry.focusTarget.clone().add(new THREE.Vector3(0, 0.15, 0));
+  const viewForward = baseTarget.clone().sub(baseAnchor).normalize();
+  // Derecha real de pantalla: cross(viewForward, UP)
+  const camRight = new THREE.Vector3().crossVectors(viewForward, new THREE.Vector3(0, 1, 0)).normalize();
+
+  // Desplazar el target hacia la izquierda (-camRight) para que el objeto/animal quede en la zona verde derecha
+  const desktopShift = -visibleWorldWidth * 0.27;
   const fpvLookTarget = isMobile
-    ? entry.focusTarget.clone().add(new THREE.Vector3(0, -0.95, 0))
-    : entry.focusTarget.clone().add(new THREE.Vector3(0, 0.35, 0));
+    ? baseTarget.clone().add(new THREE.Vector3(0, -0.95, 0))
+    : baseTarget.clone().addScaledVector(camRight, desktopShift);
 
-  const fpvRight = new THREE.Vector3().crossVectors(
-    new THREE.Vector3(0, 1, 0),
-    fpvLookTarget.clone().sub(fpvAnchor).normalize()
-  ).normalize();
+  const fpvAnchorShifted = isMobile
+    ? baseAnchor
+    : baseAnchor.clone().addScaledVector(camRight, desktopShift);
 
   droneFocus = {
-    anchorPos: fpvAnchor,
+    anchorPos: fpvAnchorShifted,
     lookTarget: fpvLookTarget,
-    rightVec: fpvRight,
+    rightVec: camRight,
     phaseOffset: Math.random() * Math.PI * 2
   };
   droneCamActive = true;
   if (droneRig) droneRig.rig.visible = true;
 
-  if (isMobile) {
-    startCameraTween(fpvAnchor, fpvLookTarget, entry.focusZoom * 0.92, 0.36, true);
-  } else {
-    startCameraTween(fpvAnchor, fpvLookTarget, Math.max(entry.focusZoom * 1.15, 2.35), 0.36, true);
-  }
+  startCameraTween(fpvAnchorShifted, fpvLookTarget, targetZoom, 0.36, true);
 }
 
 function resetCameraView() {
