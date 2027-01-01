@@ -2301,7 +2301,10 @@ body.is-mobile-lite {
   background: linear-gradient(90deg, rgba(0, 240, 255, 0.28), rgba(199, 125, 255, 0.28));
   color: #fff;
   font-weight: 600;
-   EFECTO TARJETA MADRE / PCB â€” PISTAS DE CIRCUITO Y PULSOS ALEATORIOS
+}
+
+/* ==========================================================================
+   EFECTO TARJETA MADRE / PCB — PISTAS DE CIRCUITO Y PULSOS ALEATORIOS
    ========================================================================== */
 
 .detail-panel,
