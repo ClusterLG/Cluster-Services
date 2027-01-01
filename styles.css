@@ -2821,3 +2821,12 @@ body.is-mobile-lite {
   background: radial-gradient(circle at center, color-mix(in srgb, var(--station-accent, #00f0ff) 16%, rgba(7, 22, 36, 0.72)), rgba(6, 14, 28, 0.78));
   box-shadow: inset 0 0 22px color-mix(in srgb, var(--station-accent, #00f0ff) 16%, transparent);
 }
+
+/* Modo enlace directo para Easter Eggs: Monitor Sísmico y Búnker Digital 4.0 */
+#detail-panel.is-direct-link #panel-actions {
+  display: flex !important;
+}
+
+#detail-panel.is-direct-link .tasks-section {
+  display: none !important;
+}

@@ -15,24 +15,5 @@
       "url": "https://ehyenmanft.github.io/monitor-sismico/"
     }
   ],
-  "items": [
-    {
-      "titulo": "Mapa de epicentros en vivo",
-      "detalle": "Ubica automáticamente los movimientos sísmicos y su zona de impacto sobre el mapa del Caribe y Venezuela.",
-      "icono": "map",
-      "tag": "Mapa"
-    },
-    {
-      "titulo": "Magnitud y profundidad",
-      "detalle": "Resume cada evento reciente con indicadores claros para evaluar rápidamente su intensidad y alcance.",
-      "icono": "bolt",
-      "tag": "Datos"
-    },
-    {
-      "titulo": "Lectura de ondas en tiempo real",
-      "detalle": "Visualiza el comportamiento sísmico continuo mediante un sismograma dinámico fácil de interpretar.",
-      "icono": "slides",
-      "tag": "Señal"
-    }
-  ]
+  "items": []
 }

@@ -5215,20 +5215,8 @@ function populateMobileActivitiesBar() {
       svg: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>'
     },
     {
-      type: 'activity', id: 'archivo-investigacion', label: 'Archivo de Investigación', color: '#e9c46a',
-      svg: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>'
-    },
-    {
-      type: 'activity', id: 'asistencia-compras', label: 'Asistencia de Compras', color: '#00f0ff',
-      svg: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>'
-    },
-    {
       type: 'activity', id: 'senderismo', label: 'Rutas Turísticas', color: '#2a9d8f',
       svg: '<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>'
-    },
-    {
-      type: 'activity', id: 'monitor-sismico', label: 'Monitor Sísmico', color: '#ff4d6d',
-      svg: '<polyline points="2 12 6 12 9 4 13 20 16 10 18 12 22 12"/>'
     }
   ];
 
@@ -5301,9 +5289,26 @@ function renderDetailPanel(asp) {
     return b;
   }
 
+  const isDirectLinkMode = asp.id === 'monitor-sismico' || asp.id === 'bunker-digital';
+  detailPanel.classList.toggle('is-direct-link', isDirectLinkMode);
+
   if (actionsEl) {
     actionsEl.innerHTML = '';
-    actionsEl.hidden = true;
+    const acciones = Array.isArray(asp.acciones) ? asp.acciones : [];
+    if (isDirectLinkMode && acciones.length > 0 && acciones[0].url) {
+      const directAct = acciones[0];
+      const a = document.createElement('a');
+      a.className = 'panel-action-btn';
+      a.href = directAct.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.setProperty('--btn-accent', asp.color || '#00f0ff');
+      a.innerHTML = `<span class="panel-action-left"><span>${directAct.etiqueta}</span></span><span class="panel-action-badge">${directAct.badge || 'Abrir ↗'}</span>`;
+      actionsEl.appendChild(a);
+      actionsEl.hidden = false;
+    } else {
+      actionsEl.hidden = true;
+    }
   }
 
   const metricCardEl = document.querySelector('.metric-card');
