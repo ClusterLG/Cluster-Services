@@ -164,7 +164,7 @@ const AVAILABLE_SKINS = new Set([
       if (hasSkin) {
         const img = document.createElement('img');
         img.className = 'btn-skin-img';
-        img.src = `./skin/${skinKey}.png`;
+        img.src = `./skin/${skinKey}.png?v=2`;
         img.alt = item.titulo || 'Servicio';
         img.loading = 'lazy';
         btn.appendChild(img);

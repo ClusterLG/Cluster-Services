@@ -5543,7 +5543,7 @@ function getButtonSkinUrl(ownerId, itemTitle) {
   const folder = SKIN_FOLDER_MAP[ownerId] || ownerId;
   const slug = slugifySubcard(itemTitle);
   const key = `${folder}/${slug}`;
-  return AVAILABLE_SKINS.has(key) ? `./skin/${key}.png` : null;
+  return AVAILABLE_SKINS.has(key) ? `./skin/${key}.png?v=2` : null;
 }
 
   const safeItems = Array.isArray(asp.items) ? asp.items : [];
