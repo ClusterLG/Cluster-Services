@@ -144,6 +144,13 @@ const AVAILABLE_SKINS = new Set([
   'monitor-sismico/lectura-de-ondas-en-tiempo-real'
 ]);
 
+    if (items.length === 0) {
+      const soon = document.createElement('div');
+      soon.className = 'task-coming-soon';
+      soon.textContent = 'Próximamente';
+      itemsGrid.appendChild(soon);
+    }
+
     items.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';

@@ -3,7 +3,7 @@
   "nombre": "Asistencia de Compras",
   "codigo": "ACT-HW-01",
   "categoria": "Hardware & Asesoría",
-  "estado": "En línea",
+  "estado": "Próximamente",
   "color": "#00f0ff",
   "descripcion": "Deja de comprar cosas de las que no sabes, dinos qué necesitas y nosotros te diremos qué debes comprar y dónde.",
   "objetivo3D": "mesa-hardware",
@@ -14,18 +14,5 @@
       "url": "https://wa.me/584129031966"
     }
   ],
-  "items": [
-    {
-      "titulo": "Selección y compatibilidad",
-      "detalle": "Elegimos el equipo o repuesto exacto que resuelve tu problema sin gastar de más ni equivocarte de modelo.",
-      "icono": "cpu",
-      "tag": "Asesoría"
-    },
-    {
-      "titulo": "Dónde comprar con seguridad",
-      "detalle": "Te indicamos marcas confiables y opciones verificadas para que hagas una compra inteligente y segura.",
-      "icono": "shield",
-      "tag": "Garantía"
-    }
-  ]
+  "items": []
 }
