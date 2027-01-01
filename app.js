@@ -5828,7 +5828,7 @@ function selectAspect(aspectId) {
   const camRight = new THREE.Vector3().crossVectors(viewForward, new THREE.Vector3(0, 1, 0)).normalize();
 
   // Desplazar el target hacia la izquierda (-camRight) para que el monitor quede centrado en la zona verde derecha
-  const desktopShift = -visibleWorldWidth * 0.27;
+  const desktopShift = -visibleWorldWidth * 0.32;
   const fpvLookTarget = isMobile
     ? baseTarget.clone().add(new THREE.Vector3(0, -1.05, 0))
     : baseTarget.clone().addScaledVector(camRight, desktopShift);
@@ -5878,7 +5878,7 @@ function selectActivity(activityId) {
   const camRight = new THREE.Vector3().crossVectors(viewForward, new THREE.Vector3(0, 1, 0)).normalize();
 
   // Desplazar el target hacia la izquierda (-camRight) para que el objeto/animal quede en la zona verde derecha
-  const desktopShift = -visibleWorldWidth * 0.27;
+  const desktopShift = -visibleWorldWidth * 0.32;
   const fpvLookTarget = isMobile
     ? baseTarget.clone().add(new THREE.Vector3(0, -0.95, 0))
     : baseTarget.clone().addScaledVector(camRight, desktopShift);

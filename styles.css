@@ -441,7 +441,7 @@ body {
   left: 264px;
   right: auto;
   bottom: auto;
-  width: clamp(360px, calc((100vw - 296px) * 0.46), 540px);
+  width: clamp(320px, calc((100vw - 304px) * 0.34), 450px);
   max-width: calc(100vw - 296px);
   max-height: calc(100vh - 152px);
   margin: 0;
@@ -1033,12 +1033,13 @@ body {
   box-shadow: 0 0 14px color-mix(in srgb, var(--station-accent) 28%, transparent);
 }
 
-/* Ventana derecha: detalle del producto o servicio seleccionado */
+/* Ventana de producto/servicio — Zona roja central, dejando la derecha (zona verde) para la cámara del dron */
 .subcard-detail-panel {
   position: fixed;
   top: 86px;
-  right: 16px;
-  width: clamp(300px, 28vw, 390px);
+  left: calc(264px + clamp(320px, calc((100vw - 304px) * 0.34), 450px) + 14px);
+  right: auto;
+  width: clamp(270px, calc((100vw - 304px) * 0.28), 370px);
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 154px);
   padding: 16px;
@@ -1062,11 +1063,11 @@ body {
   gap: 12px;
   overflow-y: auto;
   z-index: 32;
-  transform: translateX(calc(100% + 28px)) scale(0.96);
+  transform: translateX(-18px) scale(0.96);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.18, 1.15, 0.3, 1), opacity 0.22s ease, visibility 0.22s ease;
+  transition: transform 0.3s cubic-bezier(0.18, 1.15, 0.3, 1), opacity 0.22s ease, visibility 0.22s ease;
 }
 
 .subcard-detail-panel.is-open {
