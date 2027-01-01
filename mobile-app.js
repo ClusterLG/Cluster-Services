@@ -121,21 +121,56 @@ export async function startMobileLiteApp() {
     const itemsGrid = document.getElementById('ml-items-grid');
     itemsGrid.innerHTML = '';
 
+const AVAILABLE_SKINS = new Set([
+  'soporte-tecnico/reparacion-de-equipos',
+  'soporte-tecnico/verificacion-de-redes',
+  'soporte-tecnico/programas-personalizados',
+  'soporte-tecnico/automatizaciones',
+  'recuperacion-data/rescate-de-archivos-criticos',
+  'recuperacion-data/manejo-sin-riesgos',
+  'investigaciones-trabajos/presentaciones-personalizadas-para-ponencias',
+  'investigaciones-trabajos/trabajos-de-investigacion',
+  'geolocalizacion/presencia-en-el-mapa',
+  'geolocalizacion/catalogo-alcance-organico',
+  'geolocalizacion/impacto-visual',
+  'archivo-investigacion/libros',
+  'archivo-investigacion/documentales',
+  'archivo-investigacion/videos',
+  'asistencia-compras/seleccion-y-compatibilidad',
+  'asistencia-compras/donde-comprar-con-seguridad',
+  'senderismo/rios-y-montanas-de-la-guaira',
+  'monitor-sismico/mapa-de-epicentros-en-vivo',
+  'monitor-sismico/magnitud-y-profundidad',
+  'monitor-sismico/lectura-de-ondas-en-tiempo-real'
+]);
+
     items.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'ml-tile-btn';
+      const skinKey = `${entry.id}/${slugify(item.titulo)}`;
+      const hasSkin = AVAILABLE_SKINS.has(skinKey);
+      btn.className = hasSkin ? 'ml-tile-btn has-skin' : 'ml-tile-btn';
       btn.style.setProperty('--tile-color', data.color || entry.color);
+      btn.setAttribute('aria-label', item.titulo || 'Servicio');
 
-      const ring = document.createElement('span');
-      ring.className = 'ml-tile-ring';
       const iconPath = (item.icono && ITEM_ICONS[item.icono]) || ITEM_ICONS.star;
-      ring.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>`;
+      if (hasSkin) {
+        const img = document.createElement('img');
+        img.className = 'btn-skin-img';
+        img.src = `./skin/${skinKey}.png`;
+        img.alt = item.titulo || 'Servicio';
+        img.loading = 'lazy';
+        btn.appendChild(img);
+      } else {
+        const ring = document.createElement('span');
+        ring.className = 'ml-tile-ring';
+        ring.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>`;
 
-      const title = document.createElement('span');
-      title.textContent = item.titulo || 'Servicio';
+        const title = document.createElement('span');
+        title.textContent = item.titulo || 'Servicio';
+        btn.append(ring, title);
+      }
 
-      btn.append(ring, title);
       btn.addEventListener('click', () => openService(item, iconPath));
       itemsGrid.appendChild(btn);
     });

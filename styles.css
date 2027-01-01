@@ -2737,3 +2737,50 @@ body.is-mobile-lite {
     transform: translateX(120%);
   }
 }
+
+/* ==========================================================================
+   SKINS DE BOTONES RECORTADAS Y RECOLOREADAS POR ACTIVIDAD (skin/)
+   ========================================================================== */
+
+#detail-panel .task-item.has-skin,
+.ml-tile-btn.has-skin {
+  padding: 0 !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 0.98;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  border: 1.5px solid color-mix(in srgb, var(--task-color, var(--tile-color, var(--station-accent))) 55%, rgba(255, 255, 255, 0.14)) !important;
+  background: #060d1a !important;
+  overflow: hidden !important;
+}
+
+#detail-panel .task-item.has-skin::before {
+  display: none !important;
+}
+
+#detail-panel .task-item.has-skin .task-icon,
+#detail-panel .task-item.has-skin .task-body {
+  display: none !important;
+}
+
+.btn-skin-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  pointer-events: none;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+#detail-panel .task-item.has-skin:hover .btn-skin-img,
+.ml-tile-btn.has-skin:active .btn-skin-img {
+  transform: scale(1.04);
+  filter: brightness(1.12);
+}
+
+#detail-panel .task-item.has-skin.is-selected {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--task-color, var(--station-accent)) 75%, #ffffff) !important;
+}
