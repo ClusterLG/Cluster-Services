@@ -6513,6 +6513,71 @@ async function init() {
   }
 
   animate();
+  startMotherboardEnergyPulses();
+}
+
+function startMotherboardEnergyPulses() {
+  const panels = [
+    document.getElementById('detail-panel'),
+    document.getElementById('subcard-detail-panel')
+  ].filter(Boolean);
+
+  // Sembrar pequeños nodos LED en esquinas/bordes de cada ventana (efecto tarjeta madre)
+  const nodeCoords = [
+    { top: '8px', left: '12px' },
+    { top: '8px', right: '42%' },
+    { bottom: '8px', left: '38%' },
+    { bottom: '8px', right: '14px' },
+    { top: '44%', left: '6px' },
+    { top: '58%', right: '6px' }
+  ];
+
+  const allNodes = [];
+  panels.forEach((panel) => {
+    nodeCoords.forEach((pos) => {
+      const node = document.createElement('span');
+      node.className = 'pcb-pulse-node';
+      node.setAttribute('aria-hidden', 'true');
+      Object.assign(node.style, pos);
+      panel.appendChild(node);
+      allNodes.push(node);
+    });
+  });
+
+  function schedulePulse() {
+    const delay = 550 + Math.random() * 900;
+    setTimeout(() => {
+      // Iluminar 1-2 nodos microscópicos al azar en la estructura
+      if (allNodes.length > 0) {
+        const node = allNodes[Math.floor(Math.random() * allNodes.length)];
+        if (node.parentElement && node.parentElement.classList.contains('is-open')) {
+          node.classList.add('is-lit');
+          setTimeout(() => node.classList.remove('is-lit'), 520 + Math.random() * 420);
+        }
+      }
+
+      // Hacer que un componente/botón/tarjeta absorba un pulso aleatorio de energía
+      const activePanel = document.querySelector('#detail-panel.is-open, #subcard-detail-panel.is-open');
+      if (activePanel) {
+        const candidates = Array.from(
+          document.querySelectorAll(
+            '#detail-panel.is-open .task-item, #detail-panel.is-open .panel-action-btn, #detail-panel.is-open .description-card, #detail-panel.is-open .metric-card, #subcard-detail-panel.is-open .subcard-media-frame, #subcard-detail-panel.is-open .subcard-body-box'
+          )
+        );
+        if (candidates.length > 0) {
+          const target = candidates[Math.floor(Math.random() * candidates.length)];
+          target.classList.remove('is-energized');
+          void target.offsetWidth; // reiniciar animación CSS limpiamente
+          target.classList.add('is-energized');
+          setTimeout(() => target.classList.remove('is-energized'), 820);
+        }
+      }
+
+      schedulePulse();
+    }, delay);
+  }
+
+  schedulePulse();
 }
 
 init();
