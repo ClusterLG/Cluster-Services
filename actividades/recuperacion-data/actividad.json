@@ -21,12 +21,6 @@
       "detalle": "Extracción segura de fotos, documentos y proyectos en equipos dañados, discos duros y memorias USB.",
       "icono": "database",
       "tag": "Data"
-    },
-    {
-      "titulo": "Manejo sin riesgos",
-      "detalle": "Diagnóstico previo para evitar sobrescrituras y recuperar tu información con la mínima cantidad de daños.",
-      "icono": "shield",
-      "tag": "Seguro"
     }
   ]
 }
