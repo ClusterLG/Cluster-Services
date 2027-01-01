@@ -6520,21 +6520,18 @@ function startMotherboardEnergyPulses() {
         }
       }
 
-      // Hacer que un componente/botón/tarjeta absorba un pulso aleatorio de energía
-      const activePanel = document.querySelector('#detail-panel.is-open, #subcard-detail-panel.is-open');
-      if (activePanel) {
-        const candidates = Array.from(
-          document.querySelectorAll(
-            '#detail-panel.is-open .task-item, #detail-panel.is-open .panel-action-btn, #detail-panel.is-open .description-card, #detail-panel.is-open .metric-card, #subcard-detail-panel.is-open .subcard-media-frame, #subcard-detail-panel.is-open .subcard-body-box'
-          )
-        );
-        if (candidates.length > 0) {
-          const target = candidates[Math.floor(Math.random() * candidates.length)];
-          target.classList.remove('is-energized');
-          void target.offsetWidth; // reiniciar animación CSS limpiamente
-          target.classList.add('is-energized');
-          setTimeout(() => target.classList.remove('is-energized'), 820);
-        }
+      // Hacer que un componente, botón, ventana o tarjeta absorba un pulso aleatorio de energía
+      const candidates = Array.from(
+        document.querySelectorAll(
+          '.topbar, .mobile-activities-bar .mobile-act-btn, .controls-hint, .btn-glass, #detail-panel.is-open .task-item, #detail-panel.is-open .description-card, #detail-panel.is-open .metric-card, #subcard-detail-panel.is-open .subcard-media-frame, #subcard-detail-panel.is-open .subcard-body-box, #subcard-detail-panel.is-open .panel-action-btn'
+        )
+      );
+      if (candidates.length > 0) {
+        const target = candidates[Math.floor(Math.random() * candidates.length)];
+        target.classList.remove('is-energized', 'is-edge-pulse');
+        void target.offsetWidth; // reiniciar animación CSS limpiamente
+        target.classList.add(target.matches('.task-item, .panel-action-btn') ? 'is-energized' : 'is-edge-pulse');
+        setTimeout(() => target.classList.remove('is-energized', 'is-edge-pulse'), 860);
       }
 
       schedulePulse();
