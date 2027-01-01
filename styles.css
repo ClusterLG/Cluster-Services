@@ -2763,9 +2763,10 @@ body.is-mobile-lite {
   max-height: clamp(118px, 19vh, 178px) !important;
   border-radius: 12px !important;
   clip-path: none !important;
-  border: 1.5px solid color-mix(in srgb, var(--task-color, var(--tile-color, var(--station-accent))) 55%, rgba(255, 255, 255, 0.14)) !important;
-  background: #060d1a !important;
-  overflow: hidden !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
 }
 
 .ml-tile-btn.has-skin {
