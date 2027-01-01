@@ -20,7 +20,8 @@
       "titulo": "Rescate de archivos críticos",
       "detalle": "Extracción segura de fotos, documentos y proyectos en equipos dañados, discos duros y memorias USB.",
       "icono": "database",
-      "tag": "Data"
+      "tag": "Data",
+      "imagen": "./actividades/recuperacion-data/subtarjetas/rescate-de-archivos-criticos/fondo.jpg"
     }
   ]
 }

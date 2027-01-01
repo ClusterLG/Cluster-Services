@@ -20,25 +20,29 @@
       "titulo": "Reparación de equipos",
       "detalle": "Diagnóstico, mantenimiento y optimización de computadoras y laptops para devolverles su mejor rendimiento y alargar su vida útil.",
       "icono": "wrench",
-      "tag": "Hardware"
+      "tag": "Hardware",
+      "imagen": "./actividades/soporte-tecnico/subtarjetas/reparacion-de-equipos/fondo.jpg"
     },
     {
       "titulo": "Verificación de redes",
       "detalle": "Revisión de routers, cableado y estabilidad Wi-Fi para eliminar cortes, mejorar la velocidad y mantener todos tus equipos conectados.",
       "icono": "network",
-      "tag": "Redes"
+      "tag": "Redes",
+      "imagen": "./actividades/soporte-tecnico/subtarjetas/verificacion-de-redes/fondo.jpg"
     },
     {
       "titulo": "Programas personalizados",
       "detalle": "Desarrollo de páginas web, paneles y herramientas adaptadas exactamente a las necesidades reales de tu negocio o proyecto.",
       "icono": "code",
-      "tag": "Software"
+      "tag": "Software",
+      "imagen": "./actividades/soporte-tecnico/subtarjetas/programas-personalizados/fondo.jpg"
     },
     {
       "titulo": "Automatizaciones",
       "detalle": "Flujos de trabajo inteligentes que eliminan tareas repetitivas, reducen olvidos del personal y te ahorran horas cada semana.",
       "icono": "bolt",
-      "tag": "Flujos"
+      "tag": "Flujos",
+      "imagen": "./actividades/soporte-tecnico/subtarjetas/automatizaciones/fondo.jpg"
     }
   ]
 }
