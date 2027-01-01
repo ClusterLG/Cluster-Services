@@ -2691,3 +2691,49 @@ body.is-mobile-lite {
     0 0 32px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 75%, transparent),
     inset 0 0 28px color-mix(in srgb, var(--task-color, var(--station-accent, #00f0ff)) 38%, transparent) !important;
 }
+
+/* ==========================================================================
+   DESTELLOS DE ENERGÍA ALEATORIOS EN VERSIÓN MÓVIL (TLF)
+   ========================================================================== */
+
+.ml-tile-btn {
+  --task-color: var(--tile-color, #00f0ff);
+  position: relative;
+  overflow: hidden;
+}
+
+.ml-tile-btn.is-energized .ml-tile-ring {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 22px #ffffff,
+    0 0 28px var(--tile-color, #00f0ff),
+    inset 0 0 12px rgba(255, 255, 255, 0.45);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ml-act-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ml-tile-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.14) 50%, transparent 68%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.ml-tile-btn.is-energized::after {
+  animation: mlLightSweep 0.72s ease both;
+}
+
+@keyframes mlLightSweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
